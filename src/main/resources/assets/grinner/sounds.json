@@ -1,0 +1,36 @@
+{
+  "ambient": {
+    "subtitle": "subtitles.grinner.ambient",
+    "sounds": [
+      "grinner:steps",
+      "grinner:growl1",
+      "grinner:growl2",
+      "grinner:exhale"
+    ]
+  },
+  "roar": {
+    "subtitle": "subtitles.grinner.roar",
+    "sounds": [
+      "grinner:roar"
+    ]
+  },
+  "chase": {
+    "subtitle": "subtitles.grinner.chase",
+    "sounds": [
+      "grinner:chase"
+    ]
+  },
+  "hurt": {
+    "subtitle": "subtitles.grinner.hurt",
+    "sounds": [
+      "grinner:hurt1",
+      "grinner:hurt2"
+    ]
+  },
+  "death": {
+    "subtitle": "subtitles.grinner.death",
+    "sounds": [
+      "grinner:hurt2"
+    ]
+  }
+}

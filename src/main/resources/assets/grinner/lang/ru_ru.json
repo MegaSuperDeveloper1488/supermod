@@ -1,0 +1,9 @@
+{
+  "entity.grinner.grinner": "Скалящийся",
+  "item.grinner.grinner_spawn_egg": "Яйцо призыва Скалящегося",
+  "subtitles.grinner.ambient": "Что-то хрипит",
+  "subtitles.grinner.roar": "Оглушительный рёв",
+  "subtitles.grinner.chase": "Погоня",
+  "subtitles.grinner.hurt": "Существо стонет",
+  "subtitles.grinner.death": "Существо умирает"
+}

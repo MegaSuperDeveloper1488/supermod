@@ -1,0 +1,9 @@
+{
+  "entity.grinner.grinner": "The Grinner",
+  "item.grinner.grinner_spawn_egg": "Grinner Spawn Egg",
+  "subtitles.grinner.ambient": "Something wheezes",
+  "subtitles.grinner.roar": "Grinner roars",
+  "subtitles.grinner.chase": "Grinner chases",
+  "subtitles.grinner.hurt": "Grinner hurts",
+  "subtitles.grinner.death": "Grinner dies"
+}
