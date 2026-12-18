@@ -19,6 +19,20 @@
 Ветка `main` — базовый шаблон NeoForge MDK с примером и мобом Grinner.
 Ветка `бесконечная-комната` — отдельная ветка с модом Giga Room.
 
+## Скачать готовые jar-файлы
+
+Готовые собранные моды лежат в папке [`jars/`](jars/):
+
+| Файл | Мод |
+|---|---|
+| [`jars/priestknight-0.1.0.jar`](jars/priestknight-0.1.0.jar) | Priest Knight |
+| [`jars/gigaroom-0.1.0.jar`](jars/gigaroom-0.1.0.jar) | Giga Room |
+| [`jars/examplemod-1.0.0.jar`](jars/examplemod-1.0.0.jar) | Example Mod + Grinner |
+
+Скачай нужный файл (на GitHub — **Download raw file**) и положи его в папку `mods` профиля
+`%APPDATA%\ModrinthApp\profiles\мод с керелом\mods\`. Размеры, SHA-256 и примечания — в
+[`jars/README.md`](jars/README.md).
+
 ## Документация
 
 - [`docs/PRIESTKNIGHT.md`](docs/PRIESTKNIGHT.md) — рыцари-священники, варианты, оружие, яд, модели, звуки.
