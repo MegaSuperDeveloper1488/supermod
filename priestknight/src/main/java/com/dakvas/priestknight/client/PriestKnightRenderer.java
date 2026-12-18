@@ -8,6 +8,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.EyesLayer;
+import net.minecraft.client.renderer.entity.layers.ItemInHandLayer;
 import net.minecraft.resources.ResourceLocation;
 
 /** Renderer with a cutout base texture plus an additive glow layer (eyes, halo, crystals). */
@@ -20,6 +21,7 @@ public class PriestKnightRenderer extends MobRenderer<PriestKnightEntity, Priest
 	public PriestKnightRenderer(EntityRendererProvider.Context context) {
 		super(context, new PriestKnightModel(context.bakeLayer(PriestKnightModel.LAYER_LOCATION)), 0.45F);
 		this.addLayer(new PriestKnightGlowLayer(this));
+		this.addLayer(new ItemInHandLayer<>(this, context.getItemInHandRenderer()));
 	}
 
 	@Override

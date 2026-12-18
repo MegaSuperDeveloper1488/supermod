@@ -15,5 +15,17 @@
   "item.priestknight.cardinal_spawn_egg": "Cardinal Inquisitor Spawn Egg",
 
   "entity.priestknight.dawn_paladin": "Dawn Paladin",
-  "item.priestknight.dawn_paladin_spawn_egg": "Dawn Paladin Spawn Egg"
+  "item.priestknight.dawn_paladin_spawn_egg": "Dawn Paladin Spawn Egg",
+
+  "entity.priestknight.amethyst_priest": "Amethyst Priest",
+  "item.priestknight.amethyst_priest_spawn_egg": "Amethyst Priest Spawn Egg",
+
+  "entity.priestknight.purpur_paladin": "Purpur Paladin",
+  "item.priestknight.purpur_paladin_spawn_egg": "Purpur Paladin Spawn Egg",
+
+  "entity.priestknight.void_bishop": "Void Bishop",
+  "item.priestknight.void_bishop_spawn_egg": "Void Bishop Spawn Egg",
+
+  "entity.priestknight.amethyst_spellblade": "Amethyst Spellblade",
+  "item.priestknight.amethyst_spellblade_spawn_egg": "Amethyst Spellblade Spawn Egg"
 }

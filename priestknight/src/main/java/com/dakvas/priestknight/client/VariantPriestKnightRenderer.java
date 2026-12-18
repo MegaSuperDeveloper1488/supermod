@@ -9,6 +9,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.EyesLayer;
+import net.minecraft.client.renderer.entity.layers.ItemInHandLayer;
 import net.minecraft.resources.ResourceLocation;
 
 /** Renderer for the five new visual variants (each with its own texture and glow map). */
@@ -21,6 +22,7 @@ public class VariantPriestKnightRenderer extends MobRenderer<PriestKnightEntity,
 		this.texture = ResourceLocation.fromNamespaceAndPath(PriestKnightMod.MOD_ID, variant.texturePath());
 		ResourceLocation glow = ResourceLocation.fromNamespaceAndPath(PriestKnightMod.MOD_ID, variant.glowTexturePath());
 		this.addLayer(new VariantGlowLayer(this, glow));
+		this.addLayer(new ItemInHandLayer<>(this, context.getItemInHandRenderer()));
 	}
 
 	@Override

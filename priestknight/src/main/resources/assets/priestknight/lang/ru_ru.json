@@ -15,5 +15,17 @@
   "item.priestknight.cardinal_spawn_egg": "Яйцо призыва: Кардинал-инквизитор",
 
   "entity.priestknight.dawn_paladin": "Паладин рассвета",
-  "item.priestknight.dawn_paladin_spawn_egg": "Яйцо призыва: Паладин рассвета"
+  "item.priestknight.dawn_paladin_spawn_egg": "Яйцо призыва: Паладин рассвета",
+
+  "entity.priestknight.amethyst_priest": "Аметистовый жрец",
+  "item.priestknight.amethyst_priest_spawn_egg": "Яйцо призыва: Аметистовый жрец",
+
+  "entity.priestknight.purpur_paladin": "Пурпуровый паладин",
+  "item.priestknight.purpur_paladin_spawn_egg": "Яйцо призыва: Пурпуровый паладин",
+
+  "entity.priestknight.void_bishop": "Епископ Бездны",
+  "item.priestknight.void_bishop_spawn_egg": "Яйцо призыва: Епископ Бездны",
+
+  "entity.priestknight.amethyst_spellblade": "Аметистовый заклинатель",
+  "item.priestknight.amethyst_spellblade_spawn_egg": "Яйцо призыва: Аметистовый заклинатель"
 }

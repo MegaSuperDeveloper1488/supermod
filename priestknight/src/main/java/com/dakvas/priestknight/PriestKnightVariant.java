@@ -10,7 +10,11 @@ public enum PriestKnightVariant {
 	FROST_BISHOP("frost_bishop", 0xE8F5FF, 0x5FD4FF, false),
 	SERAPH("seraph", 0xFFF7E3, 0xF2C45C, false),
 	CARDINAL("cardinal", 0xF4EBDD, 0x8E1F2B, false),
-	DAWN_PALADIN("dawn_paladin", 0xF0F4F8, 0x4A8FDB, false);
+	DAWN_PALADIN("dawn_paladin", 0xF0F4F8, 0x4A8FDB, false),
+	AMETHYST_PRIEST("amethyst_priest", 0xE4C8FF, 0x8A45D6, false),
+	PURPUR_PALADIN("purpur_paladin", 0xD8B8F0, 0xB56BFF, false),
+	VOID_BISHOP("void_bishop", 0x2A1B36, 0xA65CFF, false),
+	AMETHYST_SPELLBLADE("amethyst_spellblade", 0xD9C2F2, 0xB06CFF, false);
 
 	public final String id;
 	public final int eggPrimary;

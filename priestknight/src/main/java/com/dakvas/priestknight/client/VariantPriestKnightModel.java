@@ -3,7 +3,9 @@ package com.dakvas.priestknight.client;
 import com.dakvas.priestknight.PriestKnightMod;
 import com.dakvas.priestknight.PriestKnightVariant;
 import com.dakvas.priestknight.entity.PriestKnightEntity;
+import com.mojang.blaze3d.vertex.PoseStack;
 
+import net.minecraft.client.model.ArmedModel;
 import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
@@ -12,12 +14,13 @@ import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.HumanoidArm;
 
 /**
  * Shared model class for the five visual variants; geometry is supplied by
  * {@link VariantModelBoxes} and animated here (sword swing, cape, halo, wings).
  */
-public class VariantPriestKnightModel extends HierarchicalModel<PriestKnightEntity> {
+public class VariantPriestKnightModel extends HierarchicalModel<PriestKnightEntity> implements ArmedModel {
 	private final ModelPart root;
 	private final ModelPart head;
 	private final ModelPart body;
@@ -43,8 +46,12 @@ public class VariantPriestKnightModel extends HierarchicalModel<PriestKnightEnti
 		this.cape = root.hasChild("cape") ? root.getChild("cape") : null;
 		this.wings = root.hasChild("wings") ? root.getChild("wings") : null;
 		this.halo = root.hasChild("halo") ? root.getChild("halo") : null;
-		this.haloBaseY = variant == PriestKnightVariant.CARDINAL ? -18.0F
-				: (variant == PriestKnightVariant.DAWN_PALADIN ? -9.0F : -16.0F);
+		this.haloBaseY = variant == PriestKnightVariant.DAWN_PALADIN ? -9.0F
+				: (variant == PriestKnightVariant.CARDINAL
+						|| variant == PriestKnightVariant.VOID_BISHOP
+						|| variant == PriestKnightVariant.AMETHYST_PRIEST
+						|| variant == PriestKnightVariant.AMETHYST_SPELLBLADE
+						? -18.0F : -16.0F);
 	}
 
 	public static ModelLayerLocation layerLocation(PriestKnightVariant variant) {
@@ -63,6 +70,11 @@ public class VariantPriestKnightModel extends HierarchicalModel<PriestKnightEnti
 	@Override
 	public ModelPart root() {
 		return this.root;
+	}
+
+	@Override
+	public void translateToHand(HumanoidArm side, PoseStack poseStack) {
+		(side == HumanoidArm.LEFT ? this.leftArm : this.rightArm).translateAndRotate(poseStack);
 	}
 
 	private static void resetPart(ModelPart part) {
@@ -101,12 +113,12 @@ public class VariantPriestKnightModel extends HierarchicalModel<PriestKnightEnti
 
 		// Left arm pose depends on what the variant carries.
 		switch (this.variant) {
-			case CRUSADER -> {
+			case CRUSADER, PURPUR_PALADIN -> {
 				this.leftArm.xRot = -0.26F + walk * 0.10F - breathe * 0.02F;
 				this.leftArm.yRot = 0.07F;
 				this.leftArm.zRot = -0.07F;
 			}
-			case CARDINAL -> {
+			case CARDINAL, VOID_BISHOP -> {
 				this.leftArm.xRot = -0.30F + walk * 0.12F - breathe * 0.025F;
 				this.leftArm.yRot = 0.05F;
 				this.leftArm.zRot = -0.05F;

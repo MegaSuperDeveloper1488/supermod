@@ -2,7 +2,9 @@ package com.dakvas.priestknight.client;
 
 import com.dakvas.priestknight.PriestKnightMod;
 import com.dakvas.priestknight.entity.PriestKnightEntity;
+import com.mojang.blaze3d.vertex.PoseStack;
 
+import net.minecraft.client.model.ArmedModel;
 import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
@@ -13,13 +15,14 @@ import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.HumanoidArm;
 
 /**
  * Custom blocky priest-knight model: quartz/calcite plate armour, golden crown
  * band and mitre crest, white cloth tabard and cape, a glowing floating halo,
- * a prayer book in the left hand and an iron sword in the right hand.
+ * a prayer book in the left hand. The right hand holds a real vanilla iron sword item.
  */
-public class PriestKnightModel extends HierarchicalModel<PriestKnightEntity> {
+public class PriestKnightModel extends HierarchicalModel<PriestKnightEntity> implements ArmedModel {
 	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(
 			ResourceLocation.fromNamespaceAndPath(PriestKnightMod.MOD_ID, "priest_knight"), "main");
 
@@ -74,17 +77,13 @@ public class PriestKnightModel extends HierarchicalModel<PriestKnightEntity> {
 		box(bodyBoxes, 44, 20, -2, 10, -3, 4, 4, 1);     // lower tabard
 		root.addOrReplaceChild("body", bodyBoxes, PartPose.offset(0.0F, 0.0F, 0.0F));
 
-		// ----- Right arm + layered pauldron + sword -----
+		// ----- Right arm + layered pauldron (sword is a real held item) -----
 		CubeListBuilder rightArmBoxes = CubeListBuilder.create();
 		box(rightArmBoxes, 56, 20, -3, -2, -2, 4, 12, 4);   // arm
 		box(rightArmBoxes, 74, 20, -4, -3, -3, 6, 4, 6);    // pauldron
 		box(rightArmBoxes, 100, 20, -4, 1, -3, 5, 2, 6);    // lower pauldron layer
 		box(rightArmBoxes, 124, 20, -3, -4, -1, 2, 1, 2);   // shoulder crystal
 		box(rightArmBoxes, 134, 20, -4, 4, -2, 1, 4, 4);    // forearm plate
-		box(rightArmBoxes, 146, 20, -2, 6, -1, 2, 4, 2);    // sword grip
-		box(rightArmBoxes, 156, 20, -2, 5, -1, 2, 1, 2);    // pommel
-		box(rightArmBoxes, 166, 20, -4, 10, -1, 6, 1, 2);   // crossguard
-		box(rightArmBoxes, 184, 20, -2, 11, -1, 2, 10, 2);  // iron blade
 		root.addOrReplaceChild("right_arm", rightArmBoxes, PartPose.offset(-5.0F, 2.0F, 0.0F));
 
 		// ----- Left arm + pauldron + prayer book -----
@@ -131,6 +130,11 @@ public class PriestKnightModel extends HierarchicalModel<PriestKnightEntity> {
 	@Override
 	public ModelPart root() {
 		return this.root;
+	}
+
+	@Override
+	public void translateToHand(HumanoidArm side, PoseStack poseStack) {
+		(side == HumanoidArm.LEFT ? this.leftArm : this.rightArm).translateAndRotate(poseStack);
 	}
 
 	@Override
