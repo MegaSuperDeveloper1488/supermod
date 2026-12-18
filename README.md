@@ -82,7 +82,8 @@ Copy-Item $src -Destination (Join-Path $mods "priestknight-0.1.0.jar") -Force
 - `savepoint-2026-12-18-void-bishop-axe` — топор Епископа с длинной рукоятью и исправленной текстурой;
 - `savepoint-2026-12-18-void-bishop-reach` — + увеличена досягаемость Епископа Бездны;
 - `savepoint-2026-12-18-before-ranged-knights` — перед добавлением 4 дальнобойных рыцарей;
-- `savepoint-2026-12-18-ranged-knights` — 8 рыцарей (4 ближних + 4 дальнобойных) с аметистовыми снарядами.
+- `savepoint-2026-12-18-ranged-knights` — 8 рыцарей (4 ближних + 4 дальнобойных) с аметистовыми снарядами;
+- `savepoint-2026-12-18-ranged-fix` — исправлен краш спавна/загрузки рыцарей (NPE в `registerGoals`), убран яд со снарядов.
 
 Откат: `git checkout <тег>` (или `git reset --hard <тег>` в рабочей ветке).
 

@@ -41,9 +41,8 @@ ID сущностей и яиц призыва:
   каждые ~35 тиков с дистанции до 15 блоков при прямой видимости.
 - Снаряд: `priestknight:amethyst_bolt` (`entity/AmethystBoltEntity extends ThrowableItemProjectile`),
   рендерится как светящийся осколок аметиста (`Items.AMETHYST_SHARD`, `ThrownItemRenderer` scale 1.35,
-  fullBright). Урон 4.0 (`mobProjectile`), 50% шанс наложить `amethyst_poison` через
-  `AmethystPoisonStrike`. Замедленная гравитация 0.02, шлейф из `ELECTRIC_SPARK` / `WITCH`,
-  при попадании — частицы предмета и звук.
+  fullBright). Простой урон 4.0 (`mobProjectile`) без дополнительных эффектов. Замедленная
+  гравитация 0.02, шлейф из `ELECTRIC_SPARK` / `WITCH`, при попадании — частицы предмета и звук.
 - `performRangedAttack` берёт вектор на центр цели, добавляет компенсацию дуги `horiz * 0.12`,
   скорость `1.25 + velocity * 0.35`, неточность 2.0; проигрывает `AMETHYST_BLOCK_CHIME`,
   сыпет частицы у руки и вызывает `swing(MAIN_HAND)` для анимации каста.
@@ -185,4 +184,5 @@ Copy-Item "priestknight\build\libs\priestknight-0.1.0.jar" `
 ```
 
 Текущие сейвпоинты ветки: `savepoint-2026-12-18-void-bishop-axe`, `savepoint-2026-12-18-void-bishop-reach`,
-`savepoint-2026-12-18-before-ranged-knights`, `savepoint-2026-12-18-ranged-knights`.
+`savepoint-2026-12-18-before-ranged-knights`, `savepoint-2026-12-18-ranged-knights`,
+`savepoint-2026-12-18-ranged-fix`.
