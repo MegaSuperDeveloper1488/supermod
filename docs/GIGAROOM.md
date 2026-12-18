@@ -8,8 +8,7 @@
 - Лицензия: `CC0-1.0`
 - Проект: `gigaroom/` (независимый Gradle-проект; `.\gradlew.bat -p gigaroom build`)
 - Ветка-источник: `бесконечная-комната` (также присутствует в `рыцарь-священник`)
-- Jar: `gigaroom/build/libs/gigaroom-0.1.0.jar`
-- Установка: `%APPDATA%\ModrinthApp\profiles\мод с керелом\mods\gigaroom-0.1.0.jar`
+- Jar: `gigaroom/build/libs/gigaroom-0.1.0.jar` (готовая копия в `jars/gigaroom-0.1.0.jar`)
 
 ## Суть мода
 
@@ -113,10 +112,11 @@ gigaroom/
 
 ## Сборка
 
+Нужен JDK 21. Из корня репозитория:
+
 ```powershell
-$env:JAVA_HOME = "C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot"
-$env:PATH = "$env:JAVA_HOME\bin;" + $env:PATH
-Set-Location "C:\Users\dakva\Documents\supermod"
 .\gradlew.bat -p gigaroom build --no-daemon
-# gigaroom/build/libs/gigaroom-0.1.0.jar -> профиль Modrinth "мод с керелом"
 ```
+
+Готовый jar: `gigaroom/build/libs/gigaroom-0.1.0.jar` (копия в `jars/gigaroom-0.1.0.jar`).
+Собранный мод кладётся в папку `mods` выбранного профиля NeoForge 1.21.1.

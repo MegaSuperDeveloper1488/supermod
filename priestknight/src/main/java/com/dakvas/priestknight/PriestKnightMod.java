@@ -1,7 +1,6 @@
 package com.dakvas.priestknight;
 
 import com.dakvas.priestknight.effect.AmethystPoisonEffect;
-import com.dakvas.priestknight.entity.AmethystBoltEntity;
 import com.dakvas.priestknight.entity.PriestKnightEntity;
 import com.dakvas.priestknight.item.AmethystSwordItem;
 import com.dakvas.priestknight.item.VoidBattleaxeItem;
@@ -73,15 +72,6 @@ public class PriestKnightMod {
 	/** Amethyst Poison: 1 heart damage every 1.5s + movement slow + screen effect. */
 	public static final DeferredHolder<MobEffect, AmethystPoisonEffect> AMETHYST_POISON =
 			MOB_EFFECTS.register("amethyst_poison", AmethystPoisonEffect::new);
-
-	/** Projectile fired by the four ranged knight variants. */
-	public static final DeferredHolder<EntityType<?>, EntityType<AmethystBoltEntity>> AMETHYST_BOLT =
-			ENTITIES.register("amethyst_bolt", () -> EntityType.Builder
-					.<AmethystBoltEntity>of(AmethystBoltEntity::new, MobCategory.MISC)
-					.sized(0.25F, 0.25F)
-					.clientTrackingRange(6)
-					.updateInterval(10)
-					.build("amethyst_bolt"));
 
 	static {
 		for (PriestKnightVariant variant : PriestKnightVariant.values()) {

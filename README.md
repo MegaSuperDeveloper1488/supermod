@@ -1,8 +1,7 @@
 # supermod — моды для Minecraft 1.21.1 (NeoForge)
 
 Репозиторий с несколькими отдельными модами для **Minecraft 1.21.1 / NeoForge 21.1.268**.
-Все моды собираются в **отдельные jar-файлы** и устанавливаются в профиль Modrinth
-`мод с керелом` (`%APPDATA%\ModrinthApp\profiles\мод с керелом\mods\`).
+Каждый мод — отдельный Gradle-проект и отдельный jar-файл.
 
 > Агентам и разработчикам: быстрый старт и правила работы — в [`AGENTS.md`](AGENTS.md).
 > Подробная документация по модам — в папке [`docs/`](docs/).
@@ -15,7 +14,7 @@
 | **Giga Room** | `gigaroom` | `gigaroom/` | `бесконечная-комната` (и `рыцарь-священник`) | `gigaroom-0.1.0.jar` | готовый отдельный мод |
 | **Example Mod + Grinner** | `examplemod` | корень репозитория (`src/`) | `main` (и все ветки) | `examplemod-1.0.0.jar` | шаблон/экспериментальный |
 
-Ветка `рыцарь-священник` содержит и `priestknight`, и унаследованный `gigaroom`, и корневой `examplemod`.
+Ветка `рыцарь-священник` содержит `priestknight`, унаследованный `gigaroom` и корневой `examplemod`.
 Ветка `main` — базовый шаблон NeoForge MDK с примером и мобом Grinner.
 Ветка `бесконечная-комната` — отдельная ветка с модом Giga Room.
 
@@ -29,27 +28,19 @@
 | [`jars/gigaroom-0.1.0.jar`](jars/gigaroom-0.1.0.jar) | Giga Room |
 | [`jars/examplemod-1.0.0.jar`](jars/examplemod-1.0.0.jar) | Example Mod + Grinner |
 
-Скачай нужный файл (на GitHub — **Download raw file**) и положи его в папку `mods` профиля
-`%APPDATA%\ModrinthApp\profiles\мод с керелом\mods\`. Размеры, SHA-256 и примечания — в
-[`jars/README.md`](jars/README.md).
+Скачай нужный файл (на GitHub — **Download raw file**) и положи его в папку `mods` своего
+профиля NeoForge 1.21.1. Размеры, SHA-256 и примечания — в [`jars/README.md`](jars/README.md).
 
 ## Документация
 
-- [`docs/PRIESTKNIGHT.md`](docs/PRIESTKNIGHT.md) — рыцари-священники (4 ближних + 4 дальнобойных), оружие, снаряды, яд, модели, звуки.
+- [`docs/PRIESTKNIGHT.md`](docs/PRIESTKNIGHT.md) — рыцари-священники (4 ближних + 4 дальнобойных), оружие, лук и стрелы, яд, модели, звуки.
 - [`docs/GIGAROOM.md`](docs/GIGAROOM.md) — бесконечная комната-ловушка, измерение, генерация комнат, сохранение.
 - [`docs/EXAMPLEMOD_GRINNER.md`](docs/EXAMPLEMOD_GRINNER.md) — корневой шаблон и моб Grinner.
-- `priestknight/variants/README.md` — превью четырёх вариантов рыцарей (в ветке `рыцарь-священник`).
+- `priestknight/variants/README.md` — превью восьми вариантов рыцарей (в ветке `рыцарь-священник`).
 
-## Быстрая сборка и установка
+## Сборка
 
-Требуется **JDK 21**. В этом окружении используется:
-
-```powershell
-$env:JAVA_HOME = "C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot"
-$env:PATH = "$env:JAVA_HOME\bin;" + $env:PATH
-```
-
-Из корня репозитория `C:\Users\dakva\Documents\supermod`:
+Нужен **JDK 21** (должен быть доступен в `PATH` или задан `JAVA_HOME`). Из корня репозитория:
 
 ```powershell
 # Priest Knight
@@ -64,26 +55,19 @@ $env:PATH = "$env:JAVA_HOME\bin;" + $env:PATH
 .\gradlew.bat build --no-daemon
 ```
 
-Установка в профиль Modrinth:
-
-```powershell
-$src = "priestknight\build\libs\priestknight-0.1.0.jar"
-$mods = "$env:APPDATA\ModrinthApp\profiles\мод с керелом\mods"
-Copy-Item $src -Destination (Join-Path $mods "priestknight-0.1.0.jar") -Force
-```
-
-> `gigaroom-0.1.0.jar` и `examplemod-1.0.0.jar` в профиле не трогать при обновлении `priestknight` —
-> это отдельные моды.
+Собранный jar кладётся в папку `mods` нужного профиля NeoForge 1.21.1.
+Не смешивай jar-файлы модов между собой: `gigaroom` и `examplemod` — отдельные моды,
+не часть `priestknight`.
 
 ## Точки сохранения
 
-В git есть аннотированные теги-сейвпоинты (локально и в origin после push):
+В git есть аннотированные теги-сейвпоинты:
 
-- `savepoint-2026-12-18-void-bishop-axe` — топор Епископа с длинной рукоятью и исправленной текстурой;
-- `savepoint-2026-12-18-void-bishop-reach` — + увеличена досягаемость Епископа Бездны;
-- `savepoint-2026-12-18-before-ranged-knights` — перед добавлением 4 дальнобойных рыцарей;
-- `savepoint-2026-12-18-ranged-knights` — 8 рыцарей (4 ближних + 4 дальнобойных) с аметистовыми снарядами;
-- `savepoint-2026-12-18-ranged-fix` — исправлен краш спавна/загрузки рыцарей (NPE в `registerGoals`), убран яд со снарядов.
+- `savepoint-2026-12-18-void-bishop-axe`
+- `savepoint-2026-12-18-void-bishop-reach`
+- `savepoint-2026-12-18-before-ranged-knights`
+- `savepoint-2026-12-18-ranged-knights`
+- `savepoint-2026-12-18-ranged-fix`
 
 Откат: `git checkout <тег>` (или `git reset --hard <тег>` в рабочей ветке).
 
