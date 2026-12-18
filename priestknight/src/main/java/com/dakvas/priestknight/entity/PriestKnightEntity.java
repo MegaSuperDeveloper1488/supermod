@@ -26,6 +26,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 
 /**
  * Hostile amethyst knight: deep-voiced, muffled, resonant magic combatant.
@@ -33,6 +34,9 @@ import net.minecraft.world.level.block.state.BlockState;
  * Wields a custom amethyst sword with vanilla iron sword stats.
  */
 public class PriestKnightEntity extends Monster {
+	/** Extra horizontal melee reach for the Void Bishop's long battleaxe. */
+	private static final double VOID_BISHOP_EXTRA_REACH = 0.4D;
+
 	private final PriestKnightVariant variant;
 
 	public PriestKnightEntity(EntityType<? extends PriestKnightEntity> type, Level level,
@@ -128,6 +132,15 @@ public class PriestKnightEntity extends Monster {
 			this.playSound(SoundEvents.AMETHYST_BLOCK_RESONATE, 1.0F, 0.5F + this.random.nextFloat() * 0.1F);
 		}
 		super.die(source);
+	}
+
+	@Override
+	protected AABB getAttackBoundingBox() {
+		AABB box = super.getAttackBoundingBox();
+		if (this.variant == PriestKnightVariant.VOID_BISHOP) {
+			box = box.inflate(VOID_BISHOP_EXTRA_REACH, 0.0D, VOID_BISHOP_EXTRA_REACH);
+		}
+		return box;
 	}
 
 	@Override
