@@ -1,25 +1,84 @@
+# supermod — моды для Minecraft 1.21.1 (NeoForge)
 
-Installation information
-=======
+Репозиторий с несколькими отдельными модами для **Minecraft 1.21.1 / NeoForge 21.1.268**.
+Все моды собираются в **отдельные jar-файлы** и устанавливаются в профиль Modrinth
+`мод с керелом` (`%APPDATA%\ModrinthApp\profiles\мод с керелом\mods\`).
 
-This template repository can be directly cloned to get you started with a new
-mod. Simply create a new repository cloned from this one, by following the
-instructions provided by [GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).
+> Агентам и разработчикам: быстрый старт и правила работы — в [`AGENTS.md`](AGENTS.md).
+> Подробная документация по модам — в папке [`docs/`](docs/).
 
-Once you have your clone, simply open the repository in the IDE of your choice. The usual recommendation for an IDE is either IntelliJ IDEA or Eclipse.
+## Моды и ветки
 
-If at any point you are missing libraries in your IDE, or you've run into problems you can
-run `gradlew --refresh-dependencies` to refresh the local cache. `gradlew clean` to reset everything 
-{this does not affect your code} and then start the process again.
+| Мод | Mod ID | Исходники | Ветка | Jar | Статус |
+|---|---|---|---|---|---|
+| **Priest Knight** | `priestknight` | `priestknight/` | `рыцарь-священник` | `priestknight-0.1.0.jar` | активный |
+| **Giga Room** | `gigaroom` | `gigaroom/` | `бесконечная-комната` (и `рыцарь-священник`) | `gigaroom-0.1.0.jar` | готовый отдельный мод |
+| **Example Mod + Grinner** | `examplemod` | корень репозитория (`src/`) | `main` (и все ветки) | `examplemod-1.0.0.jar` | шаблон/экспериментальный |
 
-Mapping Names:
-============
-By default, the MDK is configured to use the official mapping names from Mojang for methods and fields 
-in the Minecraft codebase. These names are covered by a specific license. All modders should be aware of this
-license. For the latest license text, refer to the mapping file itself, or the reference copy here:
-https://github.com/NeoForged/NeoForm/blob/main/Mojang.md
+Ветка `рыцарь-священник` содержит и `priestknight`, и унаследованный `gigaroom`, и корневой `examplemod`.
+Ветка `main` — базовый шаблон NeoForge MDK с примером и мобом Grinner.
+Ветка `бесконечная-комната` — отдельная ветка с модом Giga Room.
 
-Additional Resources: 
-==========
-Community Documentation: https://docs.neoforged.net/  
-NeoForged Discord: https://discord.neoforged.net/
+## Документация
+
+- [`docs/PRIESTKNIGHT.md`](docs/PRIESTKNIGHT.md) — рыцари-священники, варианты, оружие, яд, модели, звуки.
+- [`docs/GIGAROOM.md`](docs/GIGAROOM.md) — бесконечная комната-ловушка, измерение, генерация комнат, сохранение.
+- [`docs/EXAMPLEMOD_GRINNER.md`](docs/EXAMPLEMOD_GRINNER.md) — корневой шаблон и моб Grinner.
+- `priestknight/variants/README.md` — превью четырёх вариантов рыцарей (в ветке `рыцарь-священник`).
+
+## Быстрая сборка и установка
+
+Требуется **JDK 21**. В этом окружении используется:
+
+```powershell
+$env:JAVA_HOME = "C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot"
+$env:PATH = "$env:JAVA_HOME\bin;" + $env:PATH
+```
+
+Из корня репозитория `C:\Users\dakva\Documents\supermod`:
+
+```powershell
+# Priest Knight
+.\gradlew.bat -p priestknight build --no-daemon
+# -> priestknight/build/libs/priestknight-0.1.0.jar
+
+# Giga Room
+.\gradlew.bat -p gigaroom build --no-daemon
+# -> gigaroom/build/libs/gigaroom-0.1.0.jar
+
+# Корневой examplemod + Grinner
+.\gradlew.bat build --no-daemon
+```
+
+Установка в профиль Modrinth:
+
+```powershell
+$src = "priestknight\build\libs\priestknight-0.1.0.jar"
+$mods = "$env:APPDATA\ModrinthApp\profiles\мод с керелом\mods"
+Copy-Item $src -Destination (Join-Path $mods "priestknight-0.1.0.jar") -Force
+```
+
+> `gigaroom-0.1.0.jar` и `examplemod-1.0.0.jar` в профиле не трогать при обновлении `priestknight` —
+> это отдельные моды.
+
+## Точки сохранения
+
+В git есть аннотированные теги-сейвпоинты (локально и в origin после push):
+
+- `savepoint-2026-12-18-void-bishop-axe` — топор Епископа с длинной рукоятью и исправленной текстурой;
+- `savepoint-2026-12-18-void-bishop-reach` — + увеличена досягаемость Епископа Бездны.
+
+Откат: `git checkout <тег>` (или `git reset --hard <тег>` в рабочей ветке).
+
+## Технологический стек
+
+- Minecraft `1.21.1`, NeoForge `21.1.268`
+- ModDevGradle `2.0.150`, Gradle wrapper `9.2.1`, Java 21
+- Маппинги: official Mojang + Parchment `2024.11.17`
+- Клиентские ассеты: собственные текстуры/модели/звуки, `ru_ru.json` и `en_us.json`
+- CI: `.github/workflows/build.yml` (собирает только корневой проект `./gradlew build`)
+
+## Лицензия
+
+Код модов `priestknight` и `gigaroom` — `CC0-1.0` (см. `gradle.properties` каждого проекта).
+Шаблон NeoForge MDK распространяется по `TEMPLATE_LICENSE.txt`.
