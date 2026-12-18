@@ -1,6 +1,7 @@
 package com.dakvas.priestknight.client;
 
 import com.dakvas.priestknight.PriestKnightMod;
+import com.mojang.blaze3d.systems.RenderSystem;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -43,11 +44,15 @@ public final class AmethystPoisonOverlay {
 		float time = (player.tickCount + (System.currentTimeMillis() % 50L) / 50.0F) * 0.22F;
 		float pulse = 0.5F + 0.5F * Mth.sin(time);
 
-		// Pulsing violet screen tint.
-		int tintAlpha = (int) (24.0F + 18.0F * pulse);
+		// Pulsing violet screen tint (semi-transparent ARGB fill).
+		int tintAlpha = (int) (18.0F + 14.0F * pulse);
 		graphics.fill(0, 0, width, height, (tintAlpha << 24) | 0x7A2FC0);
 
-		// Stretched crystalline vignette texture.
+		// Stretched crystalline vignette texture. The plain GuiGraphics.blit
+		// path does not enable blending itself, so enable standard alpha blending
+		// explicitly or the RGBA overlay is drawn opaque.
+		RenderSystem.enableBlend();
+		RenderSystem.defaultBlendFunc();
 		graphics.pose().pushPose();
 		graphics.pose().scale(width / 512.0F, height / 512.0F, 1.0F);
 		graphics.blit(OVERLAY, 0, 0, 0.0F, 0.0F, 512, 512, 512, 512);
