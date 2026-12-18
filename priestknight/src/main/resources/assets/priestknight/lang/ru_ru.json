@@ -1,22 +1,4 @@
 {
-  "entity.priestknight.priest_knight": "Рыцарь-священник",
-  "item.priestknight.priest_knight_spawn_egg": "Яйцо призыва Рыцаря-священника",
-
-  "entity.priestknight.crusader": "Крестоносец",
-  "item.priestknight.crusader_spawn_egg": "Яйцо призыва: Крестоносец",
-
-  "entity.priestknight.frost_bishop": "Ледяной епископ",
-  "item.priestknight.frost_bishop_spawn_egg": "Яйцо призыва: Ледяной епископ",
-
-  "entity.priestknight.seraph": "Серафим",
-  "item.priestknight.seraph_spawn_egg": "Яйцо призыва: Серафим",
-
-  "entity.priestknight.cardinal": "Кардинал-инквизитор",
-  "item.priestknight.cardinal_spawn_egg": "Яйцо призыва: Кардинал-инквизитор",
-
-  "entity.priestknight.dawn_paladin": "Паладин рассвета",
-  "item.priestknight.dawn_paladin_spawn_egg": "Яйцо призыва: Паладин рассвета",
-
   "entity.priestknight.amethyst_priest": "Аметистовый жрец",
   "item.priestknight.amethyst_priest_spawn_egg": "Яйцо призыва: Аметистовый жрец",
 
@@ -27,5 +9,20 @@
   "item.priestknight.void_bishop_spawn_egg": "Яйцо призыва: Епископ Бездны",
 
   "entity.priestknight.amethyst_spellblade": "Аметистовый заклинатель",
-  "item.priestknight.amethyst_spellblade_spawn_egg": "Яйцо призыва: Аметистовый заклинатель"
+  "item.priestknight.amethyst_spellblade_spawn_egg": "Яйцо призыва: Аметистовый заклинатель",
+
+  "item.priestknight.amethyst_sword": "Аметистовый меч",
+
+  "subtitles.priestknight.mob.amethyst_priest.ambient": "Аметистовый жрец глухо гудит",
+  "subtitles.priestknight.mob.amethyst_priest.hurt": "Аметистовый жрец ранен",
+  "subtitles.priestknight.mob.amethyst_priest.death": "Аметистовый жрец рассыпается",
+  "subtitles.priestknight.mob.purpur_paladin.ambient": "Пурпуровый паладин глухо гудит",
+  "subtitles.priestknight.mob.purpur_paladin.hurt": "Пурпуровый паладин ранен",
+  "subtitles.priestknight.mob.purpur_paladin.death": "Пурпуровый паладин рассыпается",
+  "subtitles.priestknight.mob.void_bishop.ambient": "Епископ Бездны глухо шепчет",
+  "subtitles.priestknight.mob.void_bishop.hurt": "Епископ Бездны ранен",
+  "subtitles.priestknight.mob.void_bishop.death": "Епископ Бездны рассыпается",
+  "subtitles.priestknight.mob.amethyst_spellblade.ambient": "Аметистовый заклинатель глухо гудит",
+  "subtitles.priestknight.mob.amethyst_spellblade.hurt": "Аметистовый заклинатель ранен",
+  "subtitles.priestknight.mob.amethyst_spellblade.death": "Аметистовый заклинатель рассыпается"
 }

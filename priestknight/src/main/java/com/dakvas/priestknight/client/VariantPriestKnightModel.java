@@ -17,8 +17,10 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.HumanoidArm;
 
 /**
- * Shared model class for the five visual variants; geometry is supplied by
+ * Shared model class for the four amethyst variants; geometry is supplied by
  * {@link VariantModelBoxes} and animated here (sword swing, cape, halo, wings).
+ * The base humanoid (feet to top of head, excluding crests/horns/halo/wings) is
+ * exactly 2 blocks tall.
  */
 public class VariantPriestKnightModel extends HierarchicalModel<PriestKnightEntity> implements ArmedModel {
 	private final ModelPart root;
@@ -46,12 +48,7 @@ public class VariantPriestKnightModel extends HierarchicalModel<PriestKnightEnti
 		this.cape = root.hasChild("cape") ? root.getChild("cape") : null;
 		this.wings = root.hasChild("wings") ? root.getChild("wings") : null;
 		this.halo = root.hasChild("halo") ? root.getChild("halo") : null;
-		this.haloBaseY = variant == PriestKnightVariant.DAWN_PALADIN ? -9.0F
-				: (variant == PriestKnightVariant.CARDINAL
-						|| variant == PriestKnightVariant.VOID_BISHOP
-						|| variant == PriestKnightVariant.AMETHYST_PRIEST
-						|| variant == PriestKnightVariant.AMETHYST_SPELLBLADE
-						? -18.0F : -16.0F);
+		this.haloBaseY = -18.0F;
 	}
 
 	public static ModelLayerLocation layerLocation(PriestKnightVariant variant) {
@@ -113,20 +110,15 @@ public class VariantPriestKnightModel extends HierarchicalModel<PriestKnightEnti
 
 		// Left arm pose depends on what the variant carries.
 		switch (this.variant) {
-			case CRUSADER, PURPUR_PALADIN -> {
+			case PURPUR_PALADIN -> {
 				this.leftArm.xRot = -0.26F + walk * 0.10F - breathe * 0.02F;
 				this.leftArm.yRot = 0.07F;
 				this.leftArm.zRot = -0.07F;
 			}
-			case CARDINAL, VOID_BISHOP -> {
+			case VOID_BISHOP -> {
 				this.leftArm.xRot = -0.30F + walk * 0.12F - breathe * 0.025F;
 				this.leftArm.yRot = 0.05F;
 				this.leftArm.zRot = -0.05F;
-			}
-			case DAWN_PALADIN -> {
-				this.leftArm.xRot = -0.06F + walk * 0.04F;
-				this.leftArm.yRot = 0.0F;
-				this.leftArm.zRot = -0.035F;
 			}
 			default -> {
 				this.leftArm.xRot = -0.38F + walk * 0.32F - breathe * 0.03F;
@@ -153,19 +145,14 @@ public class VariantPriestKnightModel extends HierarchicalModel<PriestKnightEnti
 			this.cape.zRot = Mth.sin(ageInTicks * 0.05F) * 0.025F;
 		}
 		if (this.wings != null) {
-			// Gentle feather-wing sway.
+			// Gentle crystal-wing sway.
 			this.wings.xRot = Mth.sin(ageInTicks * 0.07F) * 0.025F;
 			this.wings.yRot = Mth.sin(ageInTicks * 0.055F) * 0.055F;
 			this.wings.zRot = Mth.sin(ageInTicks * 0.085F) * 0.035F;
 		}
 		if (this.halo != null) {
 			this.halo.y = this.haloBaseY + Mth.sin(ageInTicks * 0.08F) * 0.35F;
-			if (this.variant == PriestKnightVariant.DAWN_PALADIN) {
-				// Sun disc rotates in its own plane behind the head.
-				this.halo.zRot = ageInTicks * 0.015F;
-			} else {
-				this.halo.yRot = ageInTicks * 0.045F;
-			}
+			this.halo.yRot = ageInTicks * 0.045F;
 		}
 	}
 }

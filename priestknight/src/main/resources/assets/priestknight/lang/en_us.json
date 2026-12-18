@@ -1,22 +1,4 @@
 {
-  "entity.priestknight.priest_knight": "Priest Knight",
-  "item.priestknight.priest_knight_spawn_egg": "Priest Knight Spawn Egg",
-
-  "entity.priestknight.crusader": "Crusader",
-  "item.priestknight.crusader_spawn_egg": "Crusader Spawn Egg",
-
-  "entity.priestknight.frost_bishop": "Frost Bishop",
-  "item.priestknight.frost_bishop_spawn_egg": "Frost Bishop Spawn Egg",
-
-  "entity.priestknight.seraph": "Seraph",
-  "item.priestknight.seraph_spawn_egg": "Seraph Spawn Egg",
-
-  "entity.priestknight.cardinal": "Cardinal Inquisitor",
-  "item.priestknight.cardinal_spawn_egg": "Cardinal Inquisitor Spawn Egg",
-
-  "entity.priestknight.dawn_paladin": "Dawn Paladin",
-  "item.priestknight.dawn_paladin_spawn_egg": "Dawn Paladin Spawn Egg",
-
   "entity.priestknight.amethyst_priest": "Amethyst Priest",
   "item.priestknight.amethyst_priest_spawn_egg": "Amethyst Priest Spawn Egg",
 
@@ -27,5 +9,20 @@
   "item.priestknight.void_bishop_spawn_egg": "Void Bishop Spawn Egg",
 
   "entity.priestknight.amethyst_spellblade": "Amethyst Spellblade",
-  "item.priestknight.amethyst_spellblade_spawn_egg": "Amethyst Spellblade Spawn Egg"
+  "item.priestknight.amethyst_spellblade_spawn_egg": "Amethyst Spellblade Spawn Egg",
+
+  "item.priestknight.amethyst_sword": "Amethyst Sword",
+
+  "subtitles.priestknight.mob.amethyst_priest.ambient": "Amethyst Priest hums deeply",
+  "subtitles.priestknight.mob.amethyst_priest.hurt": "Amethyst Priest is hurt",
+  "subtitles.priestknight.mob.amethyst_priest.death": "Amethyst Priest shatters",
+  "subtitles.priestknight.mob.purpur_paladin.ambient": "Purpur Paladin hums deeply",
+  "subtitles.priestknight.mob.purpur_paladin.hurt": "Purpur Paladin is hurt",
+  "subtitles.priestknight.mob.purpur_paladin.death": "Purpur Paladin shatters",
+  "subtitles.priestknight.mob.void_bishop.ambient": "Void Bishop whispers deeply",
+  "subtitles.priestknight.mob.void_bishop.hurt": "Void Bishop is hurt",
+  "subtitles.priestknight.mob.void_bishop.death": "Void Bishop shatters",
+  "subtitles.priestknight.mob.amethyst_spellblade.ambient": "Amethyst Spellblade hums deeply",
+  "subtitles.priestknight.mob.amethyst_spellblade.hurt": "Amethyst Spellblade is hurt",
+  "subtitles.priestknight.mob.amethyst_spellblade.death": "Amethyst Spellblade shatters"
 }

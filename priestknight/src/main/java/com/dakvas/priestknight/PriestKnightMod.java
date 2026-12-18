@@ -3,10 +3,14 @@ package com.dakvas.priestknight;
 import com.dakvas.priestknight.entity.PriestKnightEntity;
 
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.SwordItem;
+import net.minecraft.world.item.Tiers;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.DeferredSpawnEggItem;
@@ -23,9 +27,9 @@ import java.util.EnumMap;
 import java.util.Map;
 
 /**
- * Priest Knight — hostile quartz/calcite armoured knight with an iron sword.
- * Contains the original knight plus five visual variants, each with its own
- * entity type and spawn egg for in-game evaluation.
+ * Amethyst Priest Knights — four hostile purple/amethyst magic knights.
+ * Each variant has its own entity type, spawn egg, model, textures and sounds.
+ * All of them wield a custom amethyst sword with vanilla iron sword stats.
  */
 @Mod(PriestKnightMod.MOD_ID)
 public class PriestKnightMod {
@@ -35,11 +39,24 @@ public class PriestKnightMod {
 	public static final DeferredRegister<EntityType<?>> ENTITIES =
 			DeferredRegister.create(Registries.ENTITY_TYPE, MOD_ID);
 	public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MOD_ID);
+	public static final DeferredRegister<SoundEvent> SOUND_EVENTS =
+			DeferredRegister.create(Registries.SOUND_EVENT, MOD_ID);
 
 	public static final Map<PriestKnightVariant, DeferredHolder<EntityType<?>, EntityType<PriestKnightEntity>>> ENTITY_TYPES =
 			new EnumMap<>(PriestKnightVariant.class);
 	public static final Map<PriestKnightVariant, DeferredItem<Item>> SPAWN_EGGS =
 			new EnumMap<>(PriestKnightVariant.class);
+	public static final Map<PriestKnightVariant, DeferredHolder<SoundEvent, SoundEvent>> AMBIENT_SOUNDS =
+			new EnumMap<>(PriestKnightVariant.class);
+	public static final Map<PriestKnightVariant, DeferredHolder<SoundEvent, SoundEvent>> HURT_SOUNDS =
+			new EnumMap<>(PriestKnightVariant.class);
+	public static final Map<PriestKnightVariant, DeferredHolder<SoundEvent, SoundEvent>> DEATH_SOUNDS =
+			new EnumMap<>(PriestKnightVariant.class);
+
+	/** Amethyst sword: custom look, exactly the same stats as a vanilla iron sword. */
+	public static final DeferredItem<SwordItem> AMETHYST_SWORD = ITEMS.register("amethyst_sword",
+			() -> new SwordItem(Tiers.IRON, new Item.Properties()
+					.attributes(SwordItem.createAttributes(Tiers.IRON, 3, -2.4F))));
 
 	static {
 		for (PriestKnightVariant variant : PriestKnightVariant.values()) {
@@ -53,12 +70,21 @@ public class PriestKnightMod {
 			ENTITY_TYPES.put(variant, entityType);
 			SPAWN_EGGS.put(variant, ITEMS.register(variant.spawnEggId(), () -> new DeferredSpawnEggItem(
 					entityType, variant.eggPrimary, variant.eggSecondary, new Item.Properties())));
+			AMBIENT_SOUNDS.put(variant, sound("mob." + variant.id + ".ambient"));
+			HURT_SOUNDS.put(variant, sound("mob." + variant.id + ".hurt"));
+			DEATH_SOUNDS.put(variant, sound("mob." + variant.id + ".death"));
 		}
+	}
+
+	private static DeferredHolder<SoundEvent, SoundEvent> sound(String path) {
+		return SOUND_EVENTS.register(path, () -> SoundEvent.createVariableRangeEvent(
+				ResourceLocation.fromNamespaceAndPath(MOD_ID, path)));
 	}
 
 	public PriestKnightMod(IEventBus modEventBus) {
 		ENTITIES.register(modEventBus);
 		ITEMS.register(modEventBus);
+		SOUND_EVENTS.register(modEventBus);
 
 		modEventBus.addListener((EntityAttributeCreationEvent event) -> {
 			for (DeferredHolder<EntityType<?>, EntityType<PriestKnightEntity>> holder : ENTITY_TYPES.values()) {
@@ -72,8 +98,11 @@ public class PriestKnightMod {
 					event.accept(egg.get());
 				}
 			}
+			if (event.getTabKey() == CreativeModeTabs.COMBAT) {
+				event.accept(AMETHYST_SWORD.get());
+			}
 		});
 
-		LOGGER.info("Priest Knight loaded — quartz, calcite and five blessed variants");
+		LOGGER.info("Amethyst Priest Knights loaded — four deep-voiced crystal knights");
 	}
 }

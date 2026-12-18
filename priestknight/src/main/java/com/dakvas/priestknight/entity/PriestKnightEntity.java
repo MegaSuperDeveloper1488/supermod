@@ -1,10 +1,13 @@
 package com.dakvas.priestknight.entity;
 
+import com.dakvas.priestknight.PriestKnightMod;
 import com.dakvas.priestknight.PriestKnightVariant;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -19,12 +22,13 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * Hostile priest-knight: white-armoured melee combatant wielding an iron sword.
- * The visual variant is fixed per entity type (and per spawn egg).
+ * Hostile amethyst knight: deep-voiced, muffled, resonant magic combatant.
+ * The visible body is exactly 2 blocks tall (crests/horns/halos/wings protrude above the 2-block hitbox).
+ * Wields a custom amethyst sword with vanilla iron sword stats.
  */
 public class PriestKnightEntity extends Monster {
 	private final PriestKnightVariant variant;
@@ -34,8 +38,7 @@ public class PriestKnightEntity extends Monster {
 		super(type, level);
 		this.variant = variant;
 		this.xpReward = 12;
-		// Real vanilla iron sword in the right hand (rendered by ItemInHandLayer, like a player).
-		this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.IRON_SWORD));
+		this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(PriestKnightMod.AMETHYST_SWORD.get()));
 		this.setDropChance(EquipmentSlot.MAINHAND, 0.0F);
 	}
 
@@ -71,21 +74,73 @@ public class PriestKnightEntity extends Monster {
 
 	@Override
 	protected SoundEvent getAmbientSound() {
-		return SoundEvents.VINDICATOR_AMBIENT;
+		return PriestKnightMod.AMBIENT_SOUNDS.get(this.variant).get();
+	}
+
+	@Override
+	public int getAmbientSoundInterval() {
+		return 140;
 	}
 
 	@Override
 	protected SoundEvent getHurtSound(DamageSource source) {
-		return SoundEvents.VINDICATOR_HURT;
+		return PriestKnightMod.HURT_SOUNDS.get(this.variant).get();
 	}
 
 	@Override
 	protected SoundEvent getDeathSound() {
-		return SoundEvents.VINDICATOR_DEATH;
+		return PriestKnightMod.DEATH_SOUNDS.get(this.variant).get();
 	}
 
 	@Override
 	protected float getSoundVolume() {
-		return 1.0F;
+		return 1.15F;
+	}
+
+	@Override
+	public float getVoicePitch() {
+		return 0.88F;
+	}
+
+	// --- Amethyst sound compatibility ---
+	@Override
+	protected void playStepSound(BlockPos pos, BlockState state) {
+		this.playSound(SoundEvents.AMETHYST_BLOCK_STEP, 0.45F, 0.5F + this.random.nextFloat() * 0.12F);
+	}
+
+	@Override
+	public boolean hurt(DamageSource source, float amount) {
+		boolean damaged = super.hurt(source, amount);
+		if (damaged && !this.level().isClientSide) {
+			this.playSound(SoundEvents.AMETHYST_CLUSTER_HIT, 0.6F, 0.55F + this.random.nextFloat() * 0.15F);
+		}
+		return damaged;
+	}
+
+	@Override
+	public void die(DamageSource source) {
+		if (!this.level().isClientSide) {
+			this.playSound(SoundEvents.AMETHYST_BLOCK_RESONATE, 1.0F, 0.5F + this.random.nextFloat() * 0.1F);
+		}
+		super.die(source);
+	}
+
+	@Override
+	public boolean doHurtTarget(Entity entity) {
+		boolean hit = super.doHurtTarget(entity);
+		if (hit && !this.level().isClientSide) {
+			this.playSound(SoundEvents.AMETHYST_BLOCK_CHIME, 0.42F, 0.6F + this.random.nextFloat() * 0.15F);
+		}
+		return hit;
+	}
+
+	@Override
+	public void tick() {
+		super.tick();
+		// Subtle, deep crystal chime compatible with amethyst block sounds.
+		if (!this.level().isClientSide && this.tickCount > 20
+				&& (this.tickCount + Math.abs(this.getId()) % 61) % 170 == 0) {
+			this.playSound(SoundEvents.AMETHYST_BLOCK_CHIME, 0.24F, 0.5F + this.random.nextFloat() * 0.15F);
+		}
 	}
 }
