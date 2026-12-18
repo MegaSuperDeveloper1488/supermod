@@ -1,0 +1,29 @@
+# Priest Knight — white quartz/calcite armoured hostile knight for NeoForge 1.21.1.
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+authors="Dakvas"
+description='''
+Priest Knight — враждебный рыцарь-священник в белых доспехах из кварца и кальцита,
+с золотой отделкой, светящимся ореолом и железным мечом. Пока добавлены только моб
+и яйцо призыва.
+'''
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="[${neo_version},)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
