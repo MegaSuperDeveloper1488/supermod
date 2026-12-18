@@ -2,7 +2,7 @@ package com.dakvas.priestknight.entity;
 
 import com.dakvas.priestknight.PriestKnightMod;
 import com.dakvas.priestknight.PriestKnightVariant;
-import com.dakvas.priestknight.item.AmethystSwordItem;
+import com.dakvas.priestknight.item.AmethystPoisonStrike;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
@@ -22,6 +22,7 @@ import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -39,7 +40,10 @@ public class PriestKnightEntity extends Monster {
 		super(type, level);
 		this.variant = variant;
 		this.xpReward = 12;
-		this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(PriestKnightMod.AMETHYST_SWORD.get()));
+		Item mainHandItem = variant == PriestKnightVariant.VOID_BISHOP
+				? PriestKnightMod.VOID_BATTLEAXE.get()
+				: PriestKnightMod.AMETHYST_SWORD.get();
+		this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(mainHandItem));
 		this.setDropChance(EquipmentSlot.MAINHAND, 0.0F);
 	}
 
@@ -132,7 +136,7 @@ public class PriestKnightEntity extends Monster {
 		if (hit && !this.level().isClientSide) {
 			this.playSound(SoundEvents.AMETHYST_BLOCK_CHIME, 0.42F, 0.6F + this.random.nextFloat() * 0.15F);
 			if (entity instanceof net.minecraft.world.entity.LivingEntity living) {
-				AmethystSwordItem.tryApplyPoison(living, this);
+				AmethystPoisonStrike.tryApplyPoison(living, this);
 			}
 		}
 		return hit;

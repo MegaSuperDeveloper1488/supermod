@@ -3,6 +3,7 @@ package com.dakvas.priestknight;
 import com.dakvas.priestknight.effect.AmethystPoisonEffect;
 import com.dakvas.priestknight.entity.PriestKnightEntity;
 import com.dakvas.priestknight.item.AmethystSwordItem;
+import com.dakvas.priestknight.item.VoidBattleaxeItem;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -10,6 +11,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Tiers;
@@ -62,6 +64,11 @@ public class PriestKnightMod {
 			() -> new AmethystSwordItem(Tiers.IRON, new Item.Properties()
 					.attributes(AmethystSwordItem.createAttributes(Tiers.IRON, 3, -2.4F))));
 
+	/** Void battleaxe: big double-bladed axe, exactly the same stats as a vanilla diamond axe. */
+	public static final DeferredItem<VoidBattleaxeItem> VOID_BATTLEAXE = ITEMS.register("void_battleaxe",
+			() -> new VoidBattleaxeItem(Tiers.DIAMOND, new Item.Properties()
+					.attributes(AxeItem.createAttributes(Tiers.DIAMOND, 5.0F, -3.0F))));
+
 	/** Amethyst Poison: 1 heart damage every 1.5s + movement slow + screen effect. */
 	public static final DeferredHolder<MobEffect, AmethystPoisonEffect> AMETHYST_POISON =
 			MOB_EFFECTS.register("amethyst_poison", AmethystPoisonEffect::new);
@@ -109,6 +116,7 @@ public class PriestKnightMod {
 			}
 			if (event.getTabKey() == CreativeModeTabs.COMBAT) {
 				event.accept(AMETHYST_SWORD.get());
+				event.accept(VOID_BATTLEAXE.get());
 			}
 		});
 
