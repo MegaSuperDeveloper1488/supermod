@@ -10,7 +10,7 @@
 
 | Мод | Mod ID | Исходники | Ветка | Jar | Статус |
 |---|---|---|---|---|---|
-| **Priest Knight** | `priestknight` | `priestknight/` | `рыцарь-священник` | `priestknight-0.1.0.jar` | активный (4 аметистовых рыцаря) |
+| **Priest Knight** | `priestknight` | `priestknight/` | `рыцарь-священник` | `priestknight-0.1.0.jar` | активный (4 аметистовых рыцаря; спавн в Giga Room; атака всех мобов, отступление и лечение) |
 | **Giga Room** | `gigaroom` | `gigaroom/` | `бесконечная-комната` (и `рыцарь-священник`) | `gigaroom-0.1.0.jar` | готовый отдельный мод |
 | **Example Mod + Grinner** | `examplemod` | корень репозитория (`src/`) | `main` (и все ветки) | `examplemod-1.0.0.jar` | шаблон/экспериментальный |
 
@@ -66,6 +66,7 @@
 - `savepoint-2026-12-18-void-bishop-axe`
 - `savepoint-2026-12-18-void-bishop-reach`
 - `savepoint-2026-12-18-four-knights`
+- `savepoint-2026-12-18-knights-rooms-ai`
 
 Откат: `git checkout <тег>` (или `git reset --hard <тег>` в рабочей ветке).
 
