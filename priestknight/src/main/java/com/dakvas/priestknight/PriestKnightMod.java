@@ -19,9 +19,13 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.EnumMap;
+import java.util.Map;
+
 /**
  * Priest Knight — hostile quartz/calcite armoured knight with an iron sword.
- * Separate mod jar; for now contains only the mob and its spawn egg.
+ * Contains the original knight plus five visual variants, each with its own
+ * entity type and spawn egg for in-game evaluation.
  */
 @Mod(PriestKnightMod.MOD_ID)
 public class PriestKnightMod {
@@ -32,31 +36,44 @@ public class PriestKnightMod {
 			DeferredRegister.create(Registries.ENTITY_TYPE, MOD_ID);
 	public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MOD_ID);
 
-	public static final DeferredHolder<EntityType<?>, EntityType<PriestKnightEntity>> PRIEST_KNIGHT =
-			ENTITIES.register("priest_knight", () -> EntityType.Builder
-					.of(PriestKnightEntity::new, MobCategory.MONSTER)
-					.sized(0.7F, 2.0F)
-					.eyeHeight(1.72F)
-					.clientTrackingRange(10)
-					.build("priest_knight"));
+	public static final Map<PriestKnightVariant, DeferredHolder<EntityType<?>, EntityType<PriestKnightEntity>>> ENTITY_TYPES =
+			new EnumMap<>(PriestKnightVariant.class);
+	public static final Map<PriestKnightVariant, DeferredItem<Item>> SPAWN_EGGS =
+			new EnumMap<>(PriestKnightVariant.class);
 
-	public static final DeferredItem<Item> PRIEST_KNIGHT_SPAWN_EGG =
-			ITEMS.register("priest_knight_spawn_egg", () -> new DeferredSpawnEggItem(
-					PRIEST_KNIGHT, 0xF1ECDE, 0x7EDCFF, new Item.Properties()));
+	static {
+		for (PriestKnightVariant variant : PriestKnightVariant.values()) {
+			DeferredHolder<EntityType<?>, EntityType<PriestKnightEntity>> entityType = ENTITIES.register(
+					variant.id, () -> EntityType.Builder
+							.of(PriestKnightEntity.factory(variant), MobCategory.MONSTER)
+							.sized(0.7F, 2.0F)
+							.eyeHeight(1.72F)
+							.clientTrackingRange(10)
+							.build(variant.id));
+			ENTITY_TYPES.put(variant, entityType);
+			SPAWN_EGGS.put(variant, ITEMS.register(variant.spawnEggId(), () -> new DeferredSpawnEggItem(
+					entityType, variant.eggPrimary, variant.eggSecondary, new Item.Properties())));
+		}
+	}
 
 	public PriestKnightMod(IEventBus modEventBus) {
 		ENTITIES.register(modEventBus);
 		ITEMS.register(modEventBus);
 
-		modEventBus.addListener((EntityAttributeCreationEvent event) ->
-				event.put(PRIEST_KNIGHT.get(), PriestKnightEntity.createAttributes().build()));
-
-		modEventBus.addListener((BuildCreativeModeTabContentsEvent event) -> {
-			if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
-				event.accept(PRIEST_KNIGHT_SPAWN_EGG.get());
+		modEventBus.addListener((EntityAttributeCreationEvent event) -> {
+			for (DeferredHolder<EntityType<?>, EntityType<PriestKnightEntity>> holder : ENTITY_TYPES.values()) {
+				event.put(holder.get(), PriestKnightEntity.createAttributes().build());
 			}
 		});
 
-		LOGGER.info("Priest Knight loaded — quartz and calcite bless the battlefield");
+		modEventBus.addListener((BuildCreativeModeTabContentsEvent event) -> {
+			if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
+				for (DeferredItem<Item> egg : SPAWN_EGGS.values()) {
+					event.accept(egg.get());
+				}
+			}
+		});
+
+		LOGGER.info("Priest Knight loaded — quartz, calcite and five blessed variants");
 	}
 }

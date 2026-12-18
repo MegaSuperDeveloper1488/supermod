@@ -1,4 +1,19 @@
 {
   "entity.priestknight.priest_knight": "Priest Knight",
-  "item.priestknight.priest_knight_spawn_egg": "Priest Knight Spawn Egg"
+  "item.priestknight.priest_knight_spawn_egg": "Priest Knight Spawn Egg",
+
+  "entity.priestknight.crusader": "Crusader",
+  "item.priestknight.crusader_spawn_egg": "Crusader Spawn Egg",
+
+  "entity.priestknight.frost_bishop": "Frost Bishop",
+  "item.priestknight.frost_bishop_spawn_egg": "Frost Bishop Spawn Egg",
+
+  "entity.priestknight.seraph": "Seraph",
+  "item.priestknight.seraph_spawn_egg": "Seraph Spawn Egg",
+
+  "entity.priestknight.cardinal": "Cardinal Inquisitor",
+  "item.priestknight.cardinal_spawn_egg": "Cardinal Inquisitor Spawn Egg",
+
+  "entity.priestknight.dawn_paladin": "Dawn Paladin",
+  "item.priestknight.dawn_paladin_spawn_egg": "Dawn Paladin Spawn Egg"
 }

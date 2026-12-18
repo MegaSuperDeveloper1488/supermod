@@ -1,4 +1,19 @@
 {
   "entity.priestknight.priest_knight": "Рыцарь-священник",
-  "item.priestknight.priest_knight_spawn_egg": "Яйцо призыва Рыцаря-священника"
+  "item.priestknight.priest_knight_spawn_egg": "Яйцо призыва Рыцаря-священника",
+
+  "entity.priestknight.crusader": "Крестоносец",
+  "item.priestknight.crusader_spawn_egg": "Яйцо призыва: Крестоносец",
+
+  "entity.priestknight.frost_bishop": "Ледяной епископ",
+  "item.priestknight.frost_bishop_spawn_egg": "Яйцо призыва: Ледяной епископ",
+
+  "entity.priestknight.seraph": "Серафим",
+  "item.priestknight.seraph_spawn_egg": "Яйцо призыва: Серафим",
+
+  "entity.priestknight.cardinal": "Кардинал-инквизитор",
+  "item.priestknight.cardinal_spawn_egg": "Яйцо призыва: Кардинал-инквизитор",
+
+  "entity.priestknight.dawn_paladin": "Паладин рассвета",
+  "item.priestknight.dawn_paladin_spawn_egg": "Яйцо призыва: Паладин рассвета"
 }

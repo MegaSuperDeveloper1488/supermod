@@ -1,5 +1,7 @@
 package com.dakvas.priestknight.entity;
 
+import com.dakvas.priestknight.PriestKnightVariant;
+
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
@@ -19,12 +21,24 @@ import net.minecraft.world.level.Level;
 
 /**
  * Hostile priest-knight: white-armoured melee combatant wielding an iron sword.
- * Natural spawning, loot and special abilities are intentionally not configured yet.
+ * The visual variant is fixed per entity type (and per spawn egg).
  */
 public class PriestKnightEntity extends Monster {
-	public PriestKnightEntity(EntityType<? extends PriestKnightEntity> type, Level level) {
+	private final PriestKnightVariant variant;
+
+	public PriestKnightEntity(EntityType<? extends PriestKnightEntity> type, Level level,
+			PriestKnightVariant variant) {
 		super(type, level);
+		this.variant = variant;
 		this.xpReward = 12;
+	}
+
+	public static EntityType.EntityFactory<PriestKnightEntity> factory(PriestKnightVariant variant) {
+		return (type, level) -> new PriestKnightEntity(type, level, variant);
+	}
+
+	public PriestKnightVariant getVariant() {
+		return this.variant;
 	}
 
 	public static AttributeSupplier.Builder createAttributes() {
