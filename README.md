@@ -11,7 +11,7 @@
 
 | Мод | Mod ID | Исходники | Ветка | Jar | Статус |
 |---|---|---|---|---|---|
-| **Priest Knight** | `priestknight` | `priestknight/` | `рыцарь-священник` | `priestknight-0.1.0.jar` | активный |
+| **Priest Knight** | `priestknight` | `priestknight/` | `рыцарь-священник` | `priestknight-0.1.0.jar` | активный (8 рыцарей: 4 ближних + 4 дальнобойных) |
 | **Giga Room** | `gigaroom` | `gigaroom/` | `бесконечная-комната` (и `рыцарь-священник`) | `gigaroom-0.1.0.jar` | готовый отдельный мод |
 | **Example Mod + Grinner** | `examplemod` | корень репозитория (`src/`) | `main` (и все ветки) | `examplemod-1.0.0.jar` | шаблон/экспериментальный |
 
@@ -35,7 +35,7 @@
 
 ## Документация
 
-- [`docs/PRIESTKNIGHT.md`](docs/PRIESTKNIGHT.md) — рыцари-священники, варианты, оружие, яд, модели, звуки.
+- [`docs/PRIESTKNIGHT.md`](docs/PRIESTKNIGHT.md) — рыцари-священники (4 ближних + 4 дальнобойных), оружие, снаряды, яд, модели, звуки.
 - [`docs/GIGAROOM.md`](docs/GIGAROOM.md) — бесконечная комната-ловушка, измерение, генерация комнат, сохранение.
 - [`docs/EXAMPLEMOD_GRINNER.md`](docs/EXAMPLEMOD_GRINNER.md) — корневой шаблон и моб Grinner.
 - `priestknight/variants/README.md` — превью четырёх вариантов рыцарей (в ветке `рыцарь-священник`).
@@ -80,7 +80,9 @@ Copy-Item $src -Destination (Join-Path $mods "priestknight-0.1.0.jar") -Force
 В git есть аннотированные теги-сейвпоинты (локально и в origin после push):
 
 - `savepoint-2026-12-18-void-bishop-axe` — топор Епископа с длинной рукоятью и исправленной текстурой;
-- `savepoint-2026-12-18-void-bishop-reach` — + увеличена досягаемость Епископа Бездны.
+- `savepoint-2026-12-18-void-bishop-reach` — + увеличена досягаемость Епископа Бездны;
+- `savepoint-2026-12-18-before-ranged-knights` — перед добавлением 4 дальнобойных рыцарей;
+- `savepoint-2026-12-18-ranged-knights` — 8 рыцарей (4 ближних + 4 дальнобойных) с аметистовыми снарядами.
 
 Откат: `git checkout <тег>` (или `git reset --hard <тег>` в рабочей ветке).
 

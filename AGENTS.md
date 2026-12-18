@@ -60,11 +60,12 @@ Copy-Item $src -Destination (Join-Path $mods "priestknight-0.1.0.jar") -Force
 ## Важные ограничения и грабли
 
 ### Priest Knight
-- Должны оставаться **только 4 варианта**: `amethyst_priest`, `purpur_paladin`, `void_bishop`, `amethyst_spellblade`. Старый обычный рыцарь и прочие варианты удалены намеренно — не возвращай их.
+- Должны оставаться **только 8 вариантов**: 4 ближних (`amethyst_priest`, `purpur_paladin`, `void_bishop`, `amethyst_spellblade`) и 4 дальнобойных (`amethyst_oracle`, `rose_paladin`, `star_bishop`, `prism_spellblade`). Остальные удалены намеренно — не возвращай их.
 - Базовое тело рыцаря — **2 блока** (32 px), не считая рогов/корон/ореолов/крыльев; хитбокс `0.7 × 2.0`.
 - Оружие — **настоящие предметы в руке** через `ItemInHandLayer`/`ArmedModel`, не часть модели моба. Не рисуй меч/топор в текстуре/модели рыцаря.
 - Меч `amethyst_sword`: статы железного меча, 50% яд; топор `void_battleaxe` (только у `void_bishop`): статы алмазного топора, 50% яд. Шанс дропа оружия `0.0`.
 - `AmethystPoisonStrike` — общий ролл яда для оружия и мобов. Мобы **не вызывают** `Item.postHurtEnemy`, поэтому яд у мобов навешивается в `PriestKnightEntity.doHurtTarget`.
+- Дальнобойные варианты (`PriestKnightVariant.ranged`) используют `RangedAttackGoal` и стреляют снарядом `priestknight:amethyst_bolt` (`AmethystBoltEntity`, 4.0 урона, 50% яд). Рендерер — `ThrownItemRenderer` (осколок аметиста). При изменении дальнобойного ИИ правь `PriestKnightEntity.registerGoals/performRangedAttack`.
 - Эффект `priestknight:amethyst_poison`: длительность 119 тиков, урон 2.0 (1 сердце) каждые 30 тиков, замедление −30%; иконка 18×18 в `textures/mob_effect/amethyst_poison.png`.
 - Оверлей яда на экране (`AmethystPoisonOverlay`): перед `GuiGraphics.blit` обязательно включать `RenderSystem.enableBlend()` + `defaultBlendFunc()`, иначе PNG рисуется непрозрачным.
 - Кастомные JSON-модели оружия **не имеют parent `item/handheld`/`item/generated`**: иначе `ItemModelGenerator` перезапишет кастомные `elements`. Трансформации `display` (thirdperson/firstperson/gui/ground/fixed) заданы вручную.
@@ -80,5 +81,6 @@ Copy-Item $src -Destination (Join-Path $mods "priestknight-0.1.0.jar") -Force
 
 ### Прочее
 - Файлы `ru_ru.json` / `en_us.json` в UTF-8; PowerShell `Get-Content` может показывать кракозябры — редактируй Python-скриптом или инструментом с UTF-8.
+- Превью всех 8 вариантов: `priestknight/variants/` (`all_variants.png`, `<id>_sheet.png`); генераторы текстур/боксов лежат во временных скриптах `make_variants.py` / `gen_java_boxes.py` (папка `%TEMP%\opencode`, в репозиторий не входят).
 - Временные генераторы текстур/моделей раньше лежали в `%TEMP%\opencode`; в репозиторий они не входят. Если меняешь модель — проверяй границы элементов и UV.
-- Теги-сейвпоинты: `savepoint-2026-12-18-void-bishop-axe`, `savepoint-2026-12-18-void-bishop-reach`.
+- Теги-сейвпоинты: `savepoint-2026-12-18-void-bishop-axe`, `savepoint-2026-12-18-void-bishop-reach`, `savepoint-2026-12-18-before-ranged-knights`, `savepoint-2026-12-18-ranged-knights`.
