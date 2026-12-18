@@ -1,7 +1,8 @@
 # Priest Knight (`priestknight`)
 
-Отдельный NeoForge-мод для Minecraft 1.21.1: четыре враждебных аметистовых рыцаря-священника
-с собственными моделями, текстурами, звуками, оружием и эффектом «Аметистовое отравление».
+Отдельный NeoForge-мод для Minecraft 1.21.1: восемь враждебных аметистовых рыцарей-священника
+(4 ближнего боя и 4 дальнобойных мага) с собственными моделями, текстурами, звуками, оружием,
+снарядами и эффектом «Аметистовое отравление».
 
 - Mod ID: `priestknight`
 - Пакет: `com.dakvas.priestknight`
@@ -22,9 +23,32 @@ ID сущностей и яиц призыва:
 | Пурпуровый паладин | `priestknight:purpur_paladin` | `purpur_paladin_spawn_egg` | `amethyst_sword` |
 | Епископ Бездны | `priestknight:void_bishop` | `void_bishop_spawn_egg` | `void_battleaxe` |
 | Аметистовый заклинатель | `priestknight:amethyst_spellblade` | `amethyst_spellblade_spawn_egg` | `amethyst_sword` |
+| Аметистовый оракул (дальнобойный) | `priestknight:amethyst_oracle` | `amethyst_oracle_spawn_egg` | `amethyst_sword` + аметистовые заряды |
+| Розовый паладин (дальнобойный) | `priestknight:rose_paladin` | `rose_paladin_spawn_egg` | `amethyst_sword` + аметистовые заряды |
+| Звёздный епископ (дальнобойный) | `priestknight:star_bishop` | `star_bishop_spawn_egg` | `amethyst_sword` + аметистовые заряды |
+| Призматический заклинатель (дальнобойный) | `priestknight:prism_spellblade` | `prism_spellblade_spawn_egg` | `amethyst_sword` + аметистовые заряды |
 
 Яйца призыва — во вкладке креатива «Яйца призыва», оружие — во вкладке «Бой».
-Остальные варианты и старый обычный рыцарь удалены намеренно: в моде должны оставаться только эти 4.
+Остальные варианты и старый обычный рыцарь удалены намеренно: в моде должны оставаться только эти 8.
+
+### Дальнобойные варианты (5–8)
+
+`PriestKnightVariant.ranged == true`: `amethyst_oracle`, `rose_paladin`, `star_bishop`, `prism_spellblade`.
+Цвета — слегка сдвинутые палитры оригинальных 4 вариантов: розово-сиреневый оракул,
+розово-пурпурный паладин, сине-индиговый епископ, лазурно-белый призрачный заклинатель.
+
+- Вместо `MeleeAttackGoal` используют `RangedAttackGoal(this, 1.15, 35, 15.0F)` — стреляют
+  каждые ~35 тиков с дистанции до 15 блоков при прямой видимости.
+- Снаряд: `priestknight:amethyst_bolt` (`entity/AmethystBoltEntity extends ThrowableItemProjectile`),
+  рендерится как светящийся осколок аметиста (`Items.AMETHYST_SHARD`, `ThrownItemRenderer` scale 1.35,
+  fullBright). Урон 4.0 (`mobProjectile`), 50% шанс наложить `amethyst_poison` через
+  `AmethystPoisonStrike`. Замедленная гравитация 0.02, шлейф из `ELECTRIC_SPARK` / `WITCH`,
+  при попадании — частицы предмета и звук.
+- `performRangedAttack` берёт вектор на центр цели, добавляет компенсацию дуги `horiz * 0.12`,
+  скорость `1.25 + velocity * 0.35`, неточность 2.0; проигрывает `AMETHYST_BLOCK_CHIME`,
+  сыпет частицы у руки и вызывает `swing(MAIN_HAND)` для анимации каста.
+- В `VariantPriestKnightModel` для `variant.ranged` руки держатся в кастовой позе, а атака —
+  выброс вперёд, а не замах мечом.
 
 ### Общие характеристики (`PriestKnightEntity`)
 
@@ -93,11 +117,13 @@ ID сущностей и яиц призыва:
 ## Клиент и модели
 
 - `client/PriestKnightClient` — регистрация layer definitions и рендереров для всех 4 вариантов.
-- `client/VariantPriestKnightModel` — общая процедурная модель/анимации (ArmedModel, ореол, крылья, свечение).
+- `client/VariantPriestKnightModel` — общая процедурная модель/анимации (ArmedModel, ореол, крылья, свечение;
+  для дальнобойных — кастовая поза рук).
 - `client/VariantModelBoxes` — сгенерированные боксы/UV для каждого варианта; при изменении геометрии
   помни про z-fighting: не допускай совпадающих граней, используй небольшие смещения.
 - `client/VariantPriestKnightRenderer` — слой свечения (`_glow.png`) + `ItemInHandLayer` для оружия.
-- Текстуры сущностей: `textures/entity/<variant>.png` и `<variant>_glow.png` (64×64).
+- Текстуры сущностей: `textures/entity/<variant>.png` и `<variant>_glow.png` (256×256, генерируются
+  процедурно, UV совпадают с `VariantModelBoxes`).
 - Превью-листы: `priestknight/variants/` (`all_variants.png`, `<variant>_sheet.png`, `textures/`).
 
 ### Кастомные модели оружия — правила
@@ -129,6 +155,7 @@ priestknight/
     PriestKnightMod.java         # регистрации: сущности, яйца, предметы, звуки, эффект, вкладки
     PriestKnightVariant.java     # enum 4 вариантов (id, цвета яиц, пути текстур)
     entity/PriestKnightEntity.java
+    entity/AmethystBoltEntity.java
     item/AmethystSwordItem.java
     item/VoidBattleaxeItem.java
     item/AmethystPoisonStrike.java
@@ -157,4 +184,5 @@ Copy-Item "priestknight\build\libs\priestknight-0.1.0.jar" `
   "$env:APPDATA\ModrinthApp\profiles\мод с керелом\mods\priestknight-0.1.0.jar" -Force
 ```
 
-Текущие сейвпоинты ветки: `savepoint-2026-12-18-void-bishop-axe`, `savepoint-2026-12-18-void-bishop-reach`.
+Текущие сейвпоинты ветки: `savepoint-2026-12-18-void-bishop-axe`, `savepoint-2026-12-18-void-bishop-reach`,
+`savepoint-2026-12-18-before-ranged-knights`, `savepoint-2026-12-18-ranged-knights`.

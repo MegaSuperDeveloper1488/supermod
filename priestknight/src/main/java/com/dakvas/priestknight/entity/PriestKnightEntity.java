@@ -5,22 +5,28 @@ import com.dakvas.priestknight.PriestKnightVariant;
 import com.dakvas.priestknight.item.AmethystPoisonStrike;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
+import net.minecraft.world.entity.ai.goal.RangedAttackGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.monster.RangedAttackMob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -31,9 +37,10 @@ import net.minecraft.world.phys.AABB;
 /**
  * Hostile amethyst knight: deep-voiced, muffled, resonant magic combatant.
  * The visible body is exactly 2 blocks tall (crests/horns/halos/wings protrude above the 2-block hitbox).
- * Wields a custom amethyst sword with vanilla iron sword stats.
+ * Melee variants wield a custom amethyst sword (Void Bishop — battleaxe); the
+ * four ranged variants cast homing-aimed amethyst crystal bolts from range.
  */
-public class PriestKnightEntity extends Monster {
+public class PriestKnightEntity extends Monster implements RangedAttackMob {
 	/** Extra horizontal melee reach for the Void Bishop's long battleaxe. */
 	private static final double VOID_BISHOP_EXTRA_REACH = 0.4D;
 
@@ -73,7 +80,11 @@ public class PriestKnightEntity extends Monster {
 	@Override
 	protected void registerGoals() {
 		this.goalSelector.addGoal(0, new FloatGoal(this));
-		this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.15, true));
+		if (this.variant.ranged) {
+			this.goalSelector.addGoal(2, new RangedAttackGoal(this, 1.15, 35, 15.0F));
+		} else {
+			this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.15, true));
+		}
 		this.goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 0.85));
 		this.goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 12.0F));
 		this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
@@ -141,6 +152,32 @@ public class PriestKnightEntity extends Monster {
 			box = box.inflate(VOID_BISHOP_EXTRA_REACH, 0.0D, VOID_BISHOP_EXTRA_REACH);
 		}
 		return box;
+	}
+
+	@Override
+	public void performRangedAttack(LivingEntity target, float velocity) {
+		if (!(this.level() instanceof ServerLevel serverLevel)) {
+			return;
+		}
+		AmethystBoltEntity bolt = new AmethystBoltEntity(
+				PriestKnightMod.AMETHYST_BOLT.get(), this, serverLevel);
+		double dx = target.getX() - bolt.getX();
+		double dy = target.getY() + target.getBbHeight() * 0.5D - bolt.getY();
+		double dz = target.getZ() - bolt.getZ();
+		double horizontal = Math.sqrt(dx * dx + dz * dz);
+		bolt.shoot(dx, dy + horizontal * 0.12D, dz, 1.25F + velocity * 0.35F, 2.0F);
+		serverLevel.addFreshEntity(bolt);
+
+		this.swing(InteractionHand.MAIN_HAND);
+		this.playSound(SoundEvents.AMETHYST_BLOCK_CHIME, 0.7F,
+				1.1F + this.random.nextFloat() * 0.15F);
+		double handX = this.getX() + this.getLookAngle().x * 0.6D;
+		double handY = this.getEyeY() - 0.1D;
+		double handZ = this.getZ() + this.getLookAngle().z * 0.6D;
+		serverLevel.sendParticles(ParticleTypes.ELECTRIC_SPARK,
+				handX, handY, handZ, 6, 0.12D, 0.12D, 0.12D, 0.02D);
+		serverLevel.sendParticles(ParticleTypes.WITCH,
+				handX, handY, handZ, 4, 0.15D, 0.15D, 0.15D, 0.01D);
 	}
 
 	@Override

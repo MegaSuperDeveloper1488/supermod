@@ -1,6 +1,7 @@
 package com.dakvas.priestknight;
 
 import com.dakvas.priestknight.effect.AmethystPoisonEffect;
+import com.dakvas.priestknight.entity.AmethystBoltEntity;
 import com.dakvas.priestknight.entity.PriestKnightEntity;
 import com.dakvas.priestknight.item.AmethystSwordItem;
 import com.dakvas.priestknight.item.VoidBattleaxeItem;
@@ -31,9 +32,9 @@ import java.util.EnumMap;
 import java.util.Map;
 
 /**
- * Amethyst Priest Knights — four hostile purple/amethyst magic knights.
+ * Amethyst Priest Knights — eight hostile purple/amethyst magic knights:
+ * four melee variants and four ranged casters with shifted palettes.
  * Each variant has its own entity type, spawn egg, model, textures and sounds.
- * All of them wield a custom amethyst sword with vanilla iron sword stats.
  */
 @Mod(PriestKnightMod.MOD_ID)
 public class PriestKnightMod {
@@ -72,6 +73,15 @@ public class PriestKnightMod {
 	/** Amethyst Poison: 1 heart damage every 1.5s + movement slow + screen effect. */
 	public static final DeferredHolder<MobEffect, AmethystPoisonEffect> AMETHYST_POISON =
 			MOB_EFFECTS.register("amethyst_poison", AmethystPoisonEffect::new);
+
+	/** Projectile fired by the four ranged knight variants. */
+	public static final DeferredHolder<EntityType<?>, EntityType<AmethystBoltEntity>> AMETHYST_BOLT =
+			ENTITIES.register("amethyst_bolt", () -> EntityType.Builder
+					.<AmethystBoltEntity>of(AmethystBoltEntity::new, MobCategory.MISC)
+					.sized(0.25F, 0.25F)
+					.clientTrackingRange(6)
+					.updateInterval(10)
+					.build("amethyst_bolt"));
 
 	static {
 		for (PriestKnightVariant variant : PriestKnightVariant.values()) {
@@ -120,6 +130,6 @@ public class PriestKnightMod {
 			}
 		});
 
-		LOGGER.info("Amethyst Priest Knights loaded — four deep-voiced crystal knights");
+		LOGGER.info("Amethyst Priest Knights loaded — eight deep-voiced crystal knights (4 melee, 4 ranged)");
 	}
 }

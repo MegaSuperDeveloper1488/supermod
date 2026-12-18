@@ -49,5 +49,65 @@
   "mob.amethyst_spellblade.death": {
     "subtitle": "subtitles.priestknight.mob.amethyst_spellblade.death",
     "sounds": [ { "name": "priestknight:mob/amethyst_spellblade_death", "stream": false } ]
+  },
+
+  "mob.amethyst_oracle.ambient": {
+    "subtitle": "subtitles.priestknight.mob.amethyst_oracle.ambient",
+    "sounds": [ { "name": "priestknight:mob/amethyst_oracle_ambient", "stream": false } ]
+  },
+
+  "mob.amethyst_oracle.hurt": {
+    "subtitle": "subtitles.priestknight.mob.amethyst_oracle.hurt",
+    "sounds": [ { "name": "priestknight:mob/amethyst_oracle_hurt", "stream": false } ]
+  },
+
+  "mob.amethyst_oracle.death": {
+    "subtitle": "subtitles.priestknight.mob.amethyst_oracle.death",
+    "sounds": [ { "name": "priestknight:mob/amethyst_oracle_death", "stream": false } ]
+  },
+
+  "mob.rose_paladin.ambient": {
+    "subtitle": "subtitles.priestknight.mob.rose_paladin.ambient",
+    "sounds": [ { "name": "priestknight:mob/rose_paladin_ambient", "stream": false } ]
+  },
+
+  "mob.rose_paladin.hurt": {
+    "subtitle": "subtitles.priestknight.mob.rose_paladin.hurt",
+    "sounds": [ { "name": "priestknight:mob/rose_paladin_hurt", "stream": false } ]
+  },
+
+  "mob.rose_paladin.death": {
+    "subtitle": "subtitles.priestknight.mob.rose_paladin.death",
+    "sounds": [ { "name": "priestknight:mob/rose_paladin_death", "stream": false } ]
+  },
+
+  "mob.star_bishop.ambient": {
+    "subtitle": "subtitles.priestknight.mob.star_bishop.ambient",
+    "sounds": [ { "name": "priestknight:mob/star_bishop_ambient", "stream": false } ]
+  },
+
+  "mob.star_bishop.hurt": {
+    "subtitle": "subtitles.priestknight.mob.star_bishop.hurt",
+    "sounds": [ { "name": "priestknight:mob/star_bishop_hurt", "stream": false } ]
+  },
+
+  "mob.star_bishop.death": {
+    "subtitle": "subtitles.priestknight.mob.star_bishop.death",
+    "sounds": [ { "name": "priestknight:mob/star_bishop_death", "stream": false } ]
+  },
+
+  "mob.prism_spellblade.ambient": {
+    "subtitle": "subtitles.priestknight.mob.prism_spellblade.ambient",
+    "sounds": [ { "name": "priestknight:mob/prism_spellblade_ambient", "stream": false } ]
+  },
+
+  "mob.prism_spellblade.hurt": {
+    "subtitle": "subtitles.priestknight.mob.prism_spellblade.hurt",
+    "sounds": [ { "name": "priestknight:mob/prism_spellblade_hurt", "stream": false } ]
+  },
+
+  "mob.prism_spellblade.death": {
+    "subtitle": "subtitles.priestknight.mob.prism_spellblade.death",
+    "sounds": [ { "name": "priestknight:mob/prism_spellblade_death", "stream": false } ]
   }
 }

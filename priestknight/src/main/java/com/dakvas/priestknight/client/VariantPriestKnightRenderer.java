@@ -12,7 +12,7 @@ import net.minecraft.client.renderer.entity.layers.EyesLayer;
 import net.minecraft.client.renderer.entity.layers.ItemInHandLayer;
 import net.minecraft.resources.ResourceLocation;
 
-/** Renderer for the five new visual variants (each with its own texture and glow map). */
+/** Renderer for all eight knight variants (each with its own texture and glow map). */
 public class VariantPriestKnightRenderer extends MobRenderer<PriestKnightEntity, VariantPriestKnightModel> {
 	private final ResourceLocation texture;
 
