@@ -5,6 +5,7 @@ import com.dakvas.gigaroom.GigaRoomMod;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -14,6 +15,10 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.WallTorchBlock;
@@ -86,6 +91,9 @@ public final class RoomReplicator {
 			Blocks.CRYING_OBSIDIAN.defaultBlockState()
 	};
 	private static final int[] WEIGHTS = {4, 3, 3, 2, 2, 1, 1};
+	private static final String[] KNIGHT_VARIANTS = {
+			"amethyst_priest", "purpur_paladin", "void_bishop", "amethyst_spellblade"
+	};
 
 	private static final Map<UUID, Trap> TRAPS = new ConcurrentHashMap<>();
 	private static final Set<UUID> PENDING_ACTIVATIONS = ConcurrentHashMap.newKeySet();
@@ -544,6 +552,62 @@ public final class RoomReplicator {
 			pos.set(p.getX(), p.getY(), p.getZ());
 			if (level.getBlockState(pos).isAir()) {
 				level.setBlock(pos, entry.getValue(), 3);
+			}
+		}
+		spawnKnights(level, minX, minY, minZ);
+	}
+
+	/**
+	 * Randomly spawns 0..4 amethyst knights inside a newly generated room, if
+	 * the priestknight mod is present. Picks distinct free air cells, keeps the
+	 * room center cell free and uses vanilla entity creation.
+	 */
+	private static void spawnKnights(ServerLevel level, int minX, int minY, int minZ) {
+		if (level.isClientSide || minY < level.getMinBuildHeight()) {
+			return;
+		}
+		List<EntityType<?>> types = new ArrayList<>();
+		for (String id : KNIGHT_VARIANTS) {
+			BuiltInRegistries.ENTITY_TYPE.getOptional(
+					ResourceLocation.fromNamespaceAndPath("priestknight", id)).ifPresent(types::add);
+		}
+		if (types.isEmpty()) {
+			return;
+		}
+		RandomSource random = level.getRandom();
+		int count = random.nextInt(5); // 0..4 inclusive
+		if (count == 0) {
+			return;
+		}
+		Set<Long> used = new HashSet<>();
+		for (int i = 0; i < count; i++) {
+			for (int attempt = 0; attempt < 24; attempt++) {
+				int lx = random.nextInt(ROOM_SIZE);
+				int lz = random.nextInt(ROOM_SIZE);
+				if (lx == ROOM_CENTER && lz == ROOM_CENTER) {
+					continue;
+				}
+				BlockPos feet = new BlockPos(minX + lx, minY, minZ + lz);
+				long key = BlockPos.asLong(feet.getX(), feet.getY(), feet.getZ());
+				if (used.contains(key)) {
+					continue;
+				}
+				if (!level.getBlockState(feet).isAir() || !level.getBlockState(feet.above()).isAir()) {
+					continue;
+				}
+				EntityType<?> type = types.get(random.nextInt(types.size()));
+				Entity entity = type.create(level);
+				if (entity == null) {
+					continue;
+				}
+				used.add(key);
+				entity.moveTo(feet.getX() + 0.5D, feet.getY(), feet.getZ() + 0.5D,
+						random.nextFloat() * 360.0F, 0.0F);
+				if (entity instanceof Mob mob) {
+					mob.setPersistenceRequired();
+				}
+				level.addFreshEntity(entity);
+				break;
 			}
 		}
 	}

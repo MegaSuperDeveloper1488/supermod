@@ -1,6 +1,7 @@
 package com.dakvas.priestknight;
 
 import com.dakvas.priestknight.effect.AmethystPoisonEffect;
+import com.dakvas.priestknight.entity.VillagerBehaviorHandler;
 import com.dakvas.priestknight.entity.PriestKnightEntity;
 import com.dakvas.priestknight.item.AmethystSwordItem;
 import com.dakvas.priestknight.item.VoidBattleaxeItem;
@@ -18,6 +19,7 @@ import net.minecraft.world.item.Tiers;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.DeferredSpawnEggItem;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -101,6 +103,8 @@ public class PriestKnightMod {
 		ITEMS.register(modEventBus);
 		SOUND_EVENTS.register(modEventBus);
 		MOB_EFFECTS.register(modEventBus);
+
+		NeoForge.EVENT_BUS.addListener(VillagerBehaviorHandler::onEntityTick);
 
 		modEventBus.addListener((EntityAttributeCreationEvent event) -> {
 			for (DeferredHolder<EntityType<?>, EntityType<PriestKnightEntity>> holder : ENTITY_TYPES.values()) {
