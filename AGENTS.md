@@ -46,23 +46,23 @@
 7. Push/pull с GitHub — только когда пользователь явно просит.
 8. **Не добавляй в документацию личные данные и пути с чужого компьютера** (пути вида `C:\Users\...`,
    названия/пути профилей лаунчеров, локальные пути к JDK). Документация должна быть общей и универсальной.
+9. **Не добавляй новые механики/снаряды без явной просьбы** — пользователь просит только конкретные изменения.
 
 ## Важные ограничения и грабли
 
 ### Priest Knight
-- Должны оставаться **только 8 вариантов**: 4 ближних (`amethyst_priest`, `purpur_paladin`, `void_bishop`, `amethyst_spellblade`) и 4 дальнобойных (`amethyst_oracle`, `rose_paladin`, `star_bishop`, `prism_spellblade`). Остальные удалены намеренно — не возвращай их.
+- Должны оставаться **только 4 варианта**: `amethyst_priest`, `purpur_paladin`, `void_bishop`, `amethyst_spellblade`. Остальные удалены намеренно — не возвращай их.
 - Базовое тело рыцаря — **2 блока** (32 px), не считая рогов/корон/ореолов/крыльев; хитбокс `0.7 × 2.0`.
-- Оружие — **настоящие предметы в руке** через `ItemInHandLayer`/`ArmedModel`, не часть модели моба. Не рисуй меч/топор/лук в текстуре/модели рыцаря.
+- Оружие — **настоящие предметы в руке** через `ItemInHandLayer`/`ArmedModel`, не часть модели моба. Не рисуй меч/топор в текстуре/модели рыцаря.
 - Меч `amethyst_sword`: статы железного меча, 50% яд; топор `void_battleaxe` (только у `void_bishop`): статы алмазного топора, 50% яд. Шанс дропа оружия `0.0`.
 - `AmethystPoisonStrike` — общий ролл яда для оружия и мобов. Мобы **не вызывают** `Item.postHurtEnemy`, поэтому яд у мобов навешивается в `PriestKnightEntity.doHurtTarget`.
-- Дальнобойные варианты (`PriestKnightVariant.ranged == true`) используют **ванильный лук и ванильные стрелы**: в руке `minecraft:bow`, цель `RangedBowAttackGoal`, выстрел в `performRangedAttack` через `ProjectileUtil.getMobArrow` + `arrow.shoot`. **Не добавляй кастомные снаряды/эффекты для стрел** — пользователь просил только мобов в рамках существующих механик.
-- `registerGoals()` вызывается из конструктора суперкласса `Mob` **до** присваивания полей подкласса (`variant`). Нельзя обращаться к `this.variant` напрямую в `registerGoals()` — только через null-safe проверку/ленивые `canUse()`, иначе NPE при спавне и загрузке сущностей.
+- `registerGoals()` вызывается из конструктора суперкласса `Mob` **до** присваивания полей подкласса (`variant`). Нельзя обращаться к `this.variant` напрямую в `registerGoals()`, иначе NPE при спавне и загрузке сущностей.
 - Эффект `priestknight:amethyst_poison`: длительность 119 тиков, урон 2.0 (1 сердце) каждые 30 тиков, замедление −30%; иконка 18×18 в `textures/mob_effect/amethyst_poison.png`.
 - Оверлей яда на экране (`AmethystPoisonOverlay`): перед `GuiGraphics.blit` обязательно включать `RenderSystem.enableBlend()` + `defaultBlendFunc()`, иначе PNG рисуется непрозрачным.
 - Кастомные JSON-модели оружия **не имеют parent `item/handheld`/`item/generated`**: иначе `ItemModelGenerator` перезапишет кастомные `elements`. Трансформации `display` (thirdperson/firstperson/gui/ground/fixed) заданы вручную.
 - Координаты элементов модели Minecraft должны быть в диапазоне **−16…32**; выход за предел = сломанная текстура/модель в игре.
 - Текстура топора 32×32 с прозрачными полями; непрозрачный контент 26×26. UV нормализуются в 0…16 делением на размер текстуры.
-- Превью всех 8 вариантов лежат в `priestknight/variants/` (`all_variants.png`, `<id>_sheet.png`).
+- Превью 4 вариантов лежат в `priestknight/variants/` (`all_variants.png`, `<id>_sheet.png`).
 
 ### Giga Room
 - `gigaroom:purple_light` — невидимый блок света (15), без коллизии, триггер ловушки при касании.
@@ -73,4 +73,4 @@
 ### Прочее
 - Файлы `ru_ru.json` / `en_us.json` в UTF-8; PowerShell `Get-Content` может показывать кракозябры — редактируй Python-скриптом или инструментом с UTF-8.
 - Временные генераторы текстур/моделей могут лежать вне репозитория; если меняешь модель — проверяй границы элементов и UV.
-- Теги-сейвпоинты: `savepoint-2026-12-18-void-bishop-axe`, `savepoint-2026-12-18-void-bishop-reach`, `savepoint-2026-12-18-before-ranged-knights`, `savepoint-2026-12-18-ranged-knights`, `savepoint-2026-12-18-ranged-fix`.
+- Теги-сейвпоинты: `savepoint-2026-12-18-void-bishop-axe`, `savepoint-2026-12-18-void-bishop-reach`, `savepoint-2026-12-18-four-knights` (полный список: `git tag -l`).
