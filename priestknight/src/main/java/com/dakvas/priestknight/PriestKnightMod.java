@@ -1,15 +1,17 @@
 package com.dakvas.priestknight;
 
+import com.dakvas.priestknight.effect.AmethystPoisonEffect;
 import com.dakvas.priestknight.entity.PriestKnightEntity;
+import com.dakvas.priestknight.item.AmethystSwordItem;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.Tiers;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -41,6 +43,8 @@ public class PriestKnightMod {
 	public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MOD_ID);
 	public static final DeferredRegister<SoundEvent> SOUND_EVENTS =
 			DeferredRegister.create(Registries.SOUND_EVENT, MOD_ID);
+	public static final DeferredRegister<MobEffect> MOB_EFFECTS =
+			DeferredRegister.create(Registries.MOB_EFFECT, MOD_ID);
 
 	public static final Map<PriestKnightVariant, DeferredHolder<EntityType<?>, EntityType<PriestKnightEntity>>> ENTITY_TYPES =
 			new EnumMap<>(PriestKnightVariant.class);
@@ -54,9 +58,13 @@ public class PriestKnightMod {
 			new EnumMap<>(PriestKnightVariant.class);
 
 	/** Amethyst sword: custom look, exactly the same stats as a vanilla iron sword. */
-	public static final DeferredItem<SwordItem> AMETHYST_SWORD = ITEMS.register("amethyst_sword",
-			() -> new SwordItem(Tiers.IRON, new Item.Properties()
-					.attributes(SwordItem.createAttributes(Tiers.IRON, 3, -2.4F))));
+	public static final DeferredItem<AmethystSwordItem> AMETHYST_SWORD = ITEMS.register("amethyst_sword",
+			() -> new AmethystSwordItem(Tiers.IRON, new Item.Properties()
+					.attributes(AmethystSwordItem.createAttributes(Tiers.IRON, 3, -2.4F))));
+
+	/** Amethyst Poison: 1 heart damage every 1.5s + movement slow + screen effect. */
+	public static final DeferredHolder<MobEffect, AmethystPoisonEffect> AMETHYST_POISON =
+			MOB_EFFECTS.register("amethyst_poison", AmethystPoisonEffect::new);
 
 	static {
 		for (PriestKnightVariant variant : PriestKnightVariant.values()) {
@@ -85,6 +93,7 @@ public class PriestKnightMod {
 		ENTITIES.register(modEventBus);
 		ITEMS.register(modEventBus);
 		SOUND_EVENTS.register(modEventBus);
+		MOB_EFFECTS.register(modEventBus);
 
 		modEventBus.addListener((EntityAttributeCreationEvent event) -> {
 			for (DeferredHolder<EntityType<?>, EntityType<PriestKnightEntity>> holder : ENTITY_TYPES.values()) {

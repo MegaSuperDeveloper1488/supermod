@@ -2,6 +2,7 @@ package com.dakvas.priestknight.entity;
 
 import com.dakvas.priestknight.PriestKnightMod;
 import com.dakvas.priestknight.PriestKnightVariant;
+import com.dakvas.priestknight.item.AmethystSwordItem;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
@@ -130,6 +131,9 @@ public class PriestKnightEntity extends Monster {
 		boolean hit = super.doHurtTarget(entity);
 		if (hit && !this.level().isClientSide) {
 			this.playSound(SoundEvents.AMETHYST_BLOCK_CHIME, 0.42F, 0.6F + this.random.nextFloat() * 0.15F);
+			if (entity instanceof net.minecraft.world.entity.LivingEntity living) {
+				AmethystSwordItem.tryApplyPoison(living, this);
+			}
 		}
 		return hit;
 	}
