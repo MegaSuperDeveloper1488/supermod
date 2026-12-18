@@ -71,50 +71,50 @@ public class PriestKnightModel extends HierarchicalModel<PriestKnightEntity> imp
 		// ----- Body / breastplate + tabard + belt -----
 		CubeListBuilder bodyBoxes = CubeListBuilder.create();
 		box(bodyBoxes, 190, 2, -4, 0, -2, 8, 12, 4);     // breastplate
-		box(bodyBoxes, 216, 2, -4, -1, -3, 8, 2, 6);     // gorget/collar
-		box(bodyBoxes, 2, 20, -4, 10, -3, 8, 1, 6);      // belt
-		box(bodyBoxes, 32, 20, -2, 1, -3, 4, 10, 1);     // front tabard
-		box(bodyBoxes, 44, 20, -2, 10, -3, 4, 4, 1);     // lower tabard
+		box(bodyBoxes, 216, 2, -4.03F, -1.03F, -3.1F, 8, 2, 6); // gorget/collar
+		box(bodyBoxes, 2, 20, -4.03F, 9.99F, -3.03F, 8, 1, 6); // belt
+		box(bodyBoxes, 32, 20, -2, 1, -3.02F, 4, 10, 1); // front tabard
+		box(bodyBoxes, 44, 20, -2, 11, -3.02F, 4, 4, 1); // lower tabard
 		root.addOrReplaceChild("body", bodyBoxes, PartPose.offset(0.0F, 0.0F, 0.0F));
 
 		// ----- Right arm + layered pauldron (sword is a real held item) -----
 		CubeListBuilder rightArmBoxes = CubeListBuilder.create();
 		box(rightArmBoxes, 56, 20, -3, -2, -2, 4, 12, 4);   // arm
 		box(rightArmBoxes, 74, 20, -4, -3, -3, 6, 4, 6);    // pauldron
-		box(rightArmBoxes, 100, 20, -4, 1, -3, 5, 2, 6);    // lower pauldron layer
+		box(rightArmBoxes, 100, 20, -4.02F, 1.02F, -3, 5, 2, 6); // lower pauldron layer
 		box(rightArmBoxes, 124, 20, -3, -4, -1, 2, 1, 2);   // shoulder crystal
-		box(rightArmBoxes, 134, 20, -4, 4, -2, 1, 4, 4);    // forearm plate
+		box(rightArmBoxes, 134, 20, -4.02F, 4, -2, 1, 4, 4); // forearm plate
 		root.addOrReplaceChild("right_arm", rightArmBoxes, PartPose.offset(-5.0F, 2.0F, 0.0F));
 
 		// ----- Left arm + pauldron + prayer book -----
 		CubeListBuilder leftArmBoxes = CubeListBuilder.create();
 		box(leftArmBoxes, 56, 20, -1, -2, -2, 4, 12, 4);    // arm
 		box(leftArmBoxes, 74, 20, -2, -3, -3, 6, 4, 6);     // pauldron
-		box(leftArmBoxes, 100, 20, -1, 1, -3, 5, 2, 6);     // lower pauldron layer
+		box(leftArmBoxes, 100, 20, -1.02F, 1.02F, -3, 5, 2, 6); // lower pauldron layer
 		box(leftArmBoxes, 124, 20, 1, -4, -1, 2, 1, 2);     // shoulder crystal
-		box(leftArmBoxes, 134, 20, 3, 4, -2, 1, 4, 4);      // forearm plate
+		box(leftArmBoxes, 134, 20, 3.02F, 4, -2, 1, 4, 4);  // forearm plate
 		box(leftArmBoxes, 194, 20, -1, 7, -3, 4, 4, 1);     // prayer book in hand
 		root.addOrReplaceChild("left_arm", leftArmBoxes, PartPose.offset(5.0F, 2.0F, 0.0F));
 
 		// ----- Legs / greaves + knee guards + boots -----
 		CubeListBuilder rightLegBoxes = CubeListBuilder.create();
 		box(rightLegBoxes, 206, 20, -2, 0, -2, 4, 12, 4);   // leg
-		box(rightLegBoxes, 224, 20, -2, 5, -3, 4, 2, 5);    // knee guard
-		box(rightLegBoxes, 244, 20, -3, 0, -2, 1, 5, 4);    // outer thigh plate
-		box(rightLegBoxes, 2, 38, -2, 10, -3, 4, 2, 5);     // boot
-		root.addOrReplaceChild("right_leg", rightLegBoxes, PartPose.offset(-1.9F, 12.0F, 0.0F));
+		box(rightLegBoxes, 224, 20, -2.05F, 5, -3.05F, 4, 2, 5); // knee guard
+		box(rightLegBoxes, 244, 20, -3.02F, 0, -2, 1, 5, 4); // outer thigh plate
+		box(rightLegBoxes, 2, 38, -2.05F, 9.98F, -3.02F, 4, 2, 5); // boot
+		root.addOrReplaceChild("right_leg", rightLegBoxes, PartPose.offset(-2.0F, 12.0F, 0.0F));
 
 		CubeListBuilder leftLegBoxes = CubeListBuilder.create();
 		box(leftLegBoxes, 206, 20, -2, 0, -2, 4, 12, 4);
-		box(leftLegBoxes, 224, 20, -2, 5, -3, 4, 2, 5);
-		box(leftLegBoxes, 244, 20, 2, 0, -2, 1, 5, 4);
-		box(leftLegBoxes, 2, 38, -2, 10, -3, 4, 2, 5);
-		root.addOrReplaceChild("left_leg", leftLegBoxes, PartPose.offset(1.9F, 12.0F, 0.0F));
+		box(leftLegBoxes, 224, 20, -2.05F, 5, -3.05F, 4, 2, 5);
+		box(leftLegBoxes, 244, 20, 2.02F, 0, -2, 1, 5, 4);
+		box(leftLegBoxes, 2, 38, -2.05F, 9.98F, -3.02F, 4, 2, 5);
+		root.addOrReplaceChild("left_leg", leftLegBoxes, PartPose.offset(2.0F, 12.0F, 0.0F));
 
 		// ----- Cape -----
 		CubeListBuilder capeBoxes = CubeListBuilder.create();
 		box(capeBoxes, 22, 38, -3, 0, 0, 6, 13, 1);
-		root.addOrReplaceChild("cape", capeBoxes, PartPose.offset(0.0F, 0.0F, 2.0F));
+		root.addOrReplaceChild("cape", capeBoxes, PartPose.offset(0.0F, 0.0F, 2.05F));
 
 		// ----- Floating halo (4 thin bars forming a ring) -----
 		CubeListBuilder haloBoxes = CubeListBuilder.create();
