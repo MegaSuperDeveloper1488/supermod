@@ -11,18 +11,6 @@
   "entity.priestknight.amethyst_spellblade": "Amethyst Spellblade",
   "item.priestknight.amethyst_spellblade_spawn_egg": "Amethyst Spellblade Spawn Egg",
 
-  "entity.priestknight.amethyst_oracle": "Amethyst Oracle",
-  "item.priestknight.amethyst_oracle_spawn_egg": "Amethyst Oracle Spawn Egg",
-
-  "entity.priestknight.rose_paladin": "Rose Paladin",
-  "item.priestknight.rose_paladin_spawn_egg": "Rose Paladin Spawn Egg",
-
-  "entity.priestknight.star_bishop": "Star Bishop",
-  "item.priestknight.star_bishop_spawn_egg": "Star Bishop Spawn Egg",
-
-  "entity.priestknight.prism_spellblade": "Prism Spellblade",
-  "item.priestknight.prism_spellblade_spawn_egg": "Prism Spellblade Spawn Egg",
-
   "item.priestknight.amethyst_sword": "Amethyst Sword",
   "item.priestknight.void_battleaxe": "Void Battleaxe",
   "effect.priestknight.amethyst_poison": "Amethyst Poison",
@@ -38,17 +26,5 @@
   "subtitles.priestknight.mob.void_bishop.death": "Void Bishop shatters",
   "subtitles.priestknight.mob.amethyst_spellblade.ambient": "Amethyst Spellblade hums deeply",
   "subtitles.priestknight.mob.amethyst_spellblade.hurt": "Amethyst Spellblade is hurt",
-  "subtitles.priestknight.mob.amethyst_spellblade.death": "Amethyst Spellblade shatters",
-  "subtitles.priestknight.mob.amethyst_oracle.ambient": "Amethyst Oracle hums deeply",
-  "subtitles.priestknight.mob.amethyst_oracle.hurt": "Amethyst Oracle is hurt",
-  "subtitles.priestknight.mob.amethyst_oracle.death": "Amethyst Oracle shatters",
-  "subtitles.priestknight.mob.rose_paladin.ambient": "Rose Paladin hums deeply",
-  "subtitles.priestknight.mob.rose_paladin.hurt": "Rose Paladin is hurt",
-  "subtitles.priestknight.mob.rose_paladin.death": "Rose Paladin shatters",
-  "subtitles.priestknight.mob.star_bishop.ambient": "Star Bishop whispers deeply",
-  "subtitles.priestknight.mob.star_bishop.hurt": "Star Bishop is hurt",
-  "subtitles.priestknight.mob.star_bishop.death": "Star Bishop shatters",
-  "subtitles.priestknight.mob.prism_spellblade.ambient": "Prism Spellblade hums deeply",
-  "subtitles.priestknight.mob.prism_spellblade.hurt": "Prism Spellblade is hurt",
-  "subtitles.priestknight.mob.prism_spellblade.death": "Prism Spellblade shatters"
+  "subtitles.priestknight.mob.amethyst_spellblade.death": "Amethyst Spellblade shatters"
 }

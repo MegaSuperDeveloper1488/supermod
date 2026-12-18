@@ -1,8 +1,7 @@
 # Priest Knight (`priestknight`)
 
-Отдельный NeoForge-мод для Minecraft 1.21.1: восемь враждебных аметистовых рыцарей-священника
-(4 ближнего боя и 4 дальнобойных мага) с собственными моделями, текстурами, звуками, оружием
-и эффектом «Аметистовое отравление».
+Отдельный NeoForge-мод для Minecraft 1.21.1: четыре враждебных аметистовых рыцаря-священника
+с собственными моделями, текстурами, звуками, оружием и эффектом «Аметистовое отравление».
 
 - Mod ID: `priestknight`
 - Пакет: `com.dakvas.priestknight`
@@ -13,7 +12,7 @@
 
 ## Варианты рыцарей
 
-Все варианты описаны в `PriestKnightVariant` (id, цвета яйца призыва, признак `ranged`, пути текстур).
+Все варианты описаны в `PriestKnightVariant` (id, цвета яйца призыва, пути текстур).
 ID сущностей и яиц призыва:
 
 | Вариант | Entity ID | Яйцо призыва | Оружие в руке |
@@ -22,27 +21,9 @@ ID сущностей и яиц призыва:
 | Пурпуровый паладин | `priestknight:purpur_paladin` | `purpur_paladin_spawn_egg` | `amethyst_sword` |
 | Епископ Бездны | `priestknight:void_bishop` | `void_bishop_spawn_egg` | `void_battleaxe` |
 | Аметистовый заклинатель | `priestknight:amethyst_spellblade` | `amethyst_spellblade_spawn_egg` | `amethyst_sword` |
-| Аметистовый оракул (дальнобойный) | `priestknight:amethyst_oracle` | `amethyst_oracle_spawn_egg` | `minecraft:bow` |
-| Розовый паладин (дальнобойный) | `priestknight:rose_paladin` | `rose_paladin_spawn_egg` | `minecraft:bow` |
-| Звёздный епископ (дальнобойный) | `priestknight:star_bishop` | `star_bishop_spawn_egg` | `minecraft:bow` |
-| Призматический заклинатель (дальнобойный) | `priestknight:prism_spellblade` | `prism_spellblade_spawn_egg` | `minecraft:bow` |
 
 Яйца призыва — во вкладке креатива «Яйца призыва», оружие — во вкладке «Бой».
-Остальные варианты и старый обычный рыцарь удалены намеренно: в моде должны оставаться только эти 8.
-
-### Дальнобойные варианты (5–8)
-
-`PriestKnightVariant.ranged == true`: `amethyst_oracle`, `rose_paladin`, `star_bishop`, `prism_spellblade`.
-Цвета — слегка сдвинутые палитры оригинальных 4 вариантов: розово-сиреневый оракул,
-розово-пурпурный паладин, сине-индиговый епископ, лазурно-белый призрачный заклинатель.
-
-- Используют **ванильный лук и ванильные стрелы** — без собственных снарядов и новых механик:
-  в основной руке `minecraft:bow` (шанс дропа 0), цель `RangedBowAttackGoal(this, 1.0D, 30, 15.0F)`.
-- Выстрел в `performRangedAttack`: `ProjectileUtil.getMobArrow(this, new ItemStack(Items.ARROW), velocity, weapon)`,
-  наводка как у скелета, звук `SKELETON_SHOOT`, добавление ванильной стрелы в мир.
-- В `VariantPriestKnightModel` для `variant.ranged` руки держатся в позе стрельбы из лука.
-- `registerGoals()` вызывается из конструктора `Mob` до присваивания `variant`, поэтому выбор
-  ближней/дальней цели сделан лениво через null-safe `isRanged()` в `canUse()`.
+Остальные варианты и старый обычный рыцарь удалены намеренно: в моде должны оставаться только эти 4.
 
 ## Общие характеристики (`PriestKnightEntity`)
 
@@ -50,10 +31,10 @@ ID сущностей и яиц призыва:
   дальность преследования 32, сопротивление отбрасыванию 0.35, шаг 0.6, опыт 12.
 - Хитбокс `0.7 × 2.0`, высота глаз `1.72`.
 - Видимое тело ровно 2 блока (32 px), не считая выступающих рогов/корон/ореолов/крыльев.
-- AI: плавание, ближний бой `MeleeAttackGoal` (скорость 1.15) или лук `RangedBowAttackGoal`,
-  случайная ходьба, взгляд на игрока, атака игрока.
-- Оружие/лук в основной руке — настоящие предметы (не часть модели), шанс дропа `0.0`.
-- Звуки: у каждого варианта свои `ambient` / `hurt` / `death` (24 OGG в `assets/priestknight/sounds/mob/`,
+- AI: плавание, ближний бой `MeleeAttackGoal` (скорость 1.15), случайная ходьба,
+  взгляд на игрока, атака игрока.
+- Оружие в основной руке — настоящий предмет (не часть модели), шанс дропа `0.0`.
+- Звуки: у каждого варианта свои `ambient` / `hurt` / `death` (12 OGG в `assets/priestknight/sounds/mob/`,
   зарегистрированы в `sounds.json`), плюс ванильные аметистовые звуки на шаги/урон/смерть/удар/периодический звон.
 - Епископ Бездны имеет увеличенную дальность ближней атаки: `getAttackBoundingBox()` расширяется
   на **0.4 блока** по горизонтали (`VOID_BISHOP_EXTRA_REACH`) — под длинный топор.
@@ -111,12 +92,11 @@ ID сущностей и яиц призыва:
 
 ## Клиент и модели
 
-- `client/PriestKnightClient` — регистрация layer definitions и рендереров для всех 8 вариантов.
-- `client/VariantPriestKnightModel` — общая процедурная модель/анимации (ArmedModel, ореол, крылья, свечение;
-  для дальнобойных — поза стрельбы из лука).
+- `client/PriestKnightClient` — регистрация layer definitions и рендереров для всех 4 вариантов.
+- `client/VariantPriestKnightModel` — общая процедурная модель/анимации (ArmedModel, ореол, крылья, свечение).
 - `client/VariantModelBoxes` — сгенерированные боксы/UV для каждого варианта; при изменении геометрии
   помни про z-fighting: не допускай совпадающих граней, используй небольшие смещения.
-- `client/VariantPriestKnightRenderer` — слой свечения (`_glow.png`) + `ItemInHandLayer` для оружия/лука.
+- `client/VariantPriestKnightRenderer` — слой свечения (`_glow.png`) + `ItemInHandLayer` для оружия.
 - Текстуры сущностей: `textures/entity/<variant>.png` и `<variant>_glow.png` (256×256, генерируются
   процедурно, UV совпадают с `VariantModelBoxes`).
 - Превью-листы: `priestknight/variants/` (`all_variants.png`, `<variant>_sheet.png`, `textures/`).
@@ -148,7 +128,7 @@ priestknight/
   variants/                      # превью и README вариантов
   src/main/java/com/dakvas/priestknight/
     PriestKnightMod.java         # регистрации: сущности, яйца, предметы, звуки, эффект, вкладки
-    PriestKnightVariant.java     # enum 8 вариантов (id, цвета яиц, ranged, пути текстур)
+    PriestKnightVariant.java     # enum 4 вариантов (id, цвета яиц, пути текстур)
     entity/PriestKnightEntity.java
     item/AmethystSwordItem.java
     item/VoidBattleaxeItem.java
@@ -179,5 +159,4 @@ priestknight/
 Собранный мод кладётся в папку `mods` выбранного профиля NeoForge 1.21.1.
 
 Сейвпоинты ветки: `savepoint-2026-12-18-void-bishop-axe`, `savepoint-2026-12-18-void-bishop-reach`,
-`savepoint-2026-12-18-before-ranged-knights`, `savepoint-2026-12-18-ranged-knights`,
-`savepoint-2026-12-18-ranged-fix`.
+`savepoint-2026-12-18-four-knights` (полный список: `git tag -l`).

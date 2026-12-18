@@ -31,9 +31,9 @@ import java.util.EnumMap;
 import java.util.Map;
 
 /**
- * Amethyst Priest Knights — eight hostile purple/amethyst magic knights:
- * four melee variants and four ranged casters with shifted palettes.
+ * Amethyst Priest Knights — four hostile purple/amethyst magic knights.
  * Each variant has its own entity type, spawn egg, model, textures and sounds.
+ * All of them wield a custom amethyst sword with vanilla iron sword stats.
  */
 @Mod(PriestKnightMod.MOD_ID)
 public class PriestKnightMod {
@@ -120,6 +120,6 @@ public class PriestKnightMod {
 			}
 		});
 
-		LOGGER.info("Amethyst Priest Knights loaded — eight deep-voiced crystal knights (4 melee, 4 ranged)");
+		LOGGER.info("Amethyst Priest Knights loaded — four deep-voiced crystal knights");
 	}
 }

@@ -10,7 +10,7 @@
 
 | Мод | Mod ID | Исходники | Ветка | Jar | Статус |
 |---|---|---|---|---|---|
-| **Priest Knight** | `priestknight` | `priestknight/` | `рыцарь-священник` | `priestknight-0.1.0.jar` | активный (8 рыцарей: 4 ближних + 4 дальнобойных) |
+| **Priest Knight** | `priestknight` | `priestknight/` | `рыцарь-священник` | `priestknight-0.1.0.jar` | активный (4 аметистовых рыцаря) |
 | **Giga Room** | `gigaroom` | `gigaroom/` | `бесконечная-комната` (и `рыцарь-священник`) | `gigaroom-0.1.0.jar` | готовый отдельный мод |
 | **Example Mod + Grinner** | `examplemod` | корень репозитория (`src/`) | `main` (и все ветки) | `examplemod-1.0.0.jar` | шаблон/экспериментальный |
 
@@ -33,10 +33,10 @@
 
 ## Документация
 
-- [`docs/PRIESTKNIGHT.md`](docs/PRIESTKNIGHT.md) — рыцари-священники (4 ближних + 4 дальнобойных), оружие, лук и стрелы, яд, модели, звуки.
+- [`docs/PRIESTKNIGHT.md`](docs/PRIESTKNIGHT.md) — рыцари-священники, оружие, яд, модели, звуки.
 - [`docs/GIGAROOM.md`](docs/GIGAROOM.md) — бесконечная комната-ловушка, измерение, генерация комнат, сохранение.
 - [`docs/EXAMPLEMOD_GRINNER.md`](docs/EXAMPLEMOD_GRINNER.md) — корневой шаблон и моб Grinner.
-- `priestknight/variants/README.md` — превью восьми вариантов рыцарей (в ветке `рыцарь-священник`).
+- `priestknight/variants/README.md` — превью четырёх вариантов рыцарей (в ветке `рыцарь-священник`).
 
 ## Сборка
 
@@ -61,13 +61,11 @@
 
 ## Точки сохранения
 
-В git есть аннотированные теги-сейвпоинты:
+В git есть аннотированные теги-сейвпоинты (полный список: `git tag -l`), в том числе:
 
 - `savepoint-2026-12-18-void-bishop-axe`
 - `savepoint-2026-12-18-void-bishop-reach`
-- `savepoint-2026-12-18-before-ranged-knights`
-- `savepoint-2026-12-18-ranged-knights`
-- `savepoint-2026-12-18-ranged-fix`
+- `savepoint-2026-12-18-four-knights`
 
 Откат: `git checkout <тег>` (или `git reset --hard <тег>` в рабочей ветке).
 

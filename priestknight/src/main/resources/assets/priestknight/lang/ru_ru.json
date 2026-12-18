@@ -11,18 +11,6 @@
   "entity.priestknight.amethyst_spellblade": "Аметистовый заклинатель",
   "item.priestknight.amethyst_spellblade_spawn_egg": "Яйцо призыва: Аметистовый заклинатель",
 
-  "entity.priestknight.amethyst_oracle": "Аметистовый оракул",
-  "item.priestknight.amethyst_oracle_spawn_egg": "Яйцо призыва: Аметистовый оракул",
-
-  "entity.priestknight.rose_paladin": "Розовый паладин",
-  "item.priestknight.rose_paladin_spawn_egg": "Яйцо призыва: Розовый паладин",
-
-  "entity.priestknight.star_bishop": "Звёздный епископ",
-  "item.priestknight.star_bishop_spawn_egg": "Яйцо призыва: Звёздный епископ",
-
-  "entity.priestknight.prism_spellblade": "Призматический заклинатель",
-  "item.priestknight.prism_spellblade_spawn_egg": "Яйцо призыва: Призматический заклинатель",
-
   "item.priestknight.amethyst_sword": "Аметистовый меч",
   "item.priestknight.void_battleaxe": "Боевой топор бездны",
   "effect.priestknight.amethyst_poison": "Аметистовое отравление",
@@ -38,17 +26,5 @@
   "subtitles.priestknight.mob.void_bishop.death": "Епископ Бездны рассыпается",
   "subtitles.priestknight.mob.amethyst_spellblade.ambient": "Аметистовый заклинатель глухо гудит",
   "subtitles.priestknight.mob.amethyst_spellblade.hurt": "Аметистовый заклинатель ранен",
-  "subtitles.priestknight.mob.amethyst_spellblade.death": "Аметистовый заклинатель рассыпается",
-  "subtitles.priestknight.mob.amethyst_oracle.ambient": "Аметистовый оракул глухо гудит",
-  "subtitles.priestknight.mob.amethyst_oracle.hurt": "Аметистовый оракул ранен",
-  "subtitles.priestknight.mob.amethyst_oracle.death": "Аметистовый оракул рассыпается",
-  "subtitles.priestknight.mob.rose_paladin.ambient": "Розовый паладин глухо гудит",
-  "subtitles.priestknight.mob.rose_paladin.hurt": "Розовый паладин ранен",
-  "subtitles.priestknight.mob.rose_paladin.death": "Розовый паладин рассыпается",
-  "subtitles.priestknight.mob.star_bishop.ambient": "Звёздный епископ глухо шепчет",
-  "subtitles.priestknight.mob.star_bishop.hurt": "Звёздный епископ ранен",
-  "subtitles.priestknight.mob.star_bishop.death": "Звёздный епископ рассыпается",
-  "subtitles.priestknight.mob.prism_spellblade.ambient": "Призматический заклинатель глухо гудит",
-  "subtitles.priestknight.mob.prism_spellblade.hurt": "Призматический заклинатель ранен",
-  "subtitles.priestknight.mob.prism_spellblade.death": "Призматический заклинатель рассыпается"
+  "subtitles.priestknight.mob.amethyst_spellblade.death": "Аметистовый заклинатель рассыпается"
 }

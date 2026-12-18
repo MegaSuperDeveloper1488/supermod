@@ -17,10 +17,10 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.HumanoidArm;
 
 /**
- * Shared model class for the eight amethyst variants (4 melee, 4 ranged);
- * geometry is supplied by {@link VariantModelBoxes} and animated here
- * (sword swing / caster arm pose, cape, halo, wings). The base humanoid
- * (feet to top of head, excluding crests/horns/halo/wings) is exactly 2 blocks tall.
+ * Shared model class for the four amethyst variants; geometry is supplied by
+ * {@link VariantModelBoxes} and animated here (sword swing, cape, halo, wings).
+ * The base humanoid (feet to top of head, excluding crests/horns/halo/wings) is
+ * exactly 2 blocks tall.
  */
 public class VariantPriestKnightModel extends HierarchicalModel<PriestKnightEntity> implements ArmedModel {
 	private final ModelPart root;
@@ -127,31 +127,14 @@ public class VariantPriestKnightModel extends HierarchicalModel<PriestKnightEnti
 			}
 		}
 
-		if (this.variant.ranged) {
-			// Ranged casters hold a hand forward as a crystal focus.
-			this.rightArm.xRot = -1.05F - walk * 0.35F + breathe * 0.04F;
-			this.rightArm.yRot = -0.16F;
-			this.rightArm.zRot = 0.16F;
-			this.leftArm.xRot = -0.42F + walk * 0.22F - breathe * 0.03F;
-			this.leftArm.yRot = 0.12F;
-			this.leftArm.zRot = -0.10F;
-		}
-
 		float attack = this.attackTime;
 		if (attack > 0.0F) {
 			float arc = Mth.sin(attack * (float) Math.PI);
 			float eased = Mth.sin((1.0F - (1.0F - attack) * (1.0F - attack)) * (float) Math.PI);
-			if (this.variant.ranged) {
-				this.rightArm.xRot = -1.05F - eased * 0.55F;
-				this.rightArm.yRot = -0.16F - arc * 0.10F;
-				this.rightArm.zRot = 0.16F;
-				this.leftArm.xRot -= arc * 0.12F;
-			} else {
-				this.rightArm.xRot = -0.78F - eased * 1.95F;
-				this.rightArm.yRot = -0.10F - arc * 0.35F;
-				this.rightArm.zRot = 0.10F - arc * 0.16F;
-				this.leftArm.xRot -= arc * 0.18F;
-			}
+			this.rightArm.xRot = -0.78F - eased * 1.95F;
+			this.rightArm.yRot = -0.10F - arc * 0.35F;
+			this.rightArm.zRot = 0.10F - arc * 0.16F;
+			this.leftArm.xRot -= arc * 0.18F;
 			this.rightLeg.xRot += arc * 0.14F;
 			this.leftLeg.xRot -= arc * 0.10F;
 		}
