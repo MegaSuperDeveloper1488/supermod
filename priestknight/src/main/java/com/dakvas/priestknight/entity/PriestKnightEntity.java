@@ -18,6 +18,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
@@ -38,7 +39,7 @@ import net.minecraft.world.phys.AABB;
  * Hostile amethyst knight: deep-voiced, muffled, resonant magic combatant.
  * The visible body is exactly 2 blocks tall (crests/horns/halos/wings protrude above the 2-block hitbox).
  * Melee variants wield a custom amethyst sword (Void Bishop — battleaxe); the
- * four ranged variants cast homing-aimed amethyst crystal bolts from range.
+ * four ranged variants shoot amethyst crystal bolts from range.
  */
 public class PriestKnightEntity extends Monster implements RangedAttackMob {
 	/** Extra horizontal melee reach for the Void Bishop's long battleaxe. */
@@ -66,6 +67,14 @@ public class PriestKnightEntity extends Monster implements RangedAttackMob {
 		return this.variant;
 	}
 
+	/**
+	 * Null-safe because {@link #registerGoals()} is invoked from the superclass
+	 * constructor before {@code this.variant} is assigned.
+	 */
+	private boolean isRanged() {
+		return this.variant != null && this.variant.ranged;
+	}
+
 	public static AttributeSupplier.Builder createAttributes() {
 		return Monster.createMonsterAttributes()
 				.add(Attributes.MAX_HEALTH, 32.0)
@@ -80,11 +89,30 @@ public class PriestKnightEntity extends Monster implements RangedAttackMob {
 	@Override
 	protected void registerGoals() {
 		this.goalSelector.addGoal(0, new FloatGoal(this));
-		if (this.variant.ranged) {
-			this.goalSelector.addGoal(2, new RangedAttackGoal(this, 1.15, 35, 15.0F));
-		} else {
-			this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.15, true));
-		}
+		// registerGoals() runs inside the Mob superclass constructor, before
+		// this.variant is assigned, so pick melee/ranged lazily via canUse().
+		this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.15, true) {
+			@Override
+			public boolean canUse() {
+				return !isRanged() && super.canUse();
+			}
+
+			@Override
+			public boolean canContinueToUse() {
+				return !isRanged() && super.canContinueToUse();
+			}
+		});
+		this.goalSelector.addGoal(2, new RangedAttackGoal(this, 1.15, 35, 15.0F) {
+			@Override
+			public boolean canUse() {
+				return isRanged() && super.canUse();
+			}
+
+			@Override
+			public boolean canContinueToUse() {
+				return isRanged() && super.canContinueToUse();
+			}
+		});
 		this.goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 0.85));
 		this.goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 12.0F));
 		this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));

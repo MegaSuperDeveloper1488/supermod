@@ -1,7 +1,6 @@
 package com.dakvas.priestknight.entity;
 
 import com.dakvas.priestknight.PriestKnightMod;
-import com.dakvas.priestknight.item.AmethystPoisonStrike;
 
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -17,8 +16,7 @@ import net.minecraft.world.phys.HitResult;
 
 /**
  * Amethyst crystal bolt fired by the ranged knight variants. Rendered as a
- * glowing flying amethyst shard, deals magic projectile damage and can apply
- * Amethyst Poison with the same 50% chance as the melee weapons.
+ * glowing flying amethyst shard and deals simple projectile damage.
  */
 public class AmethystBoltEntity extends ThrowableItemProjectile {
 	public static final float DAMAGE = 4.0F;
@@ -73,10 +71,7 @@ public class AmethystBoltEntity extends ThrowableItemProjectile {
 		}
 		Entity owner = this.getOwner();
 		LivingEntity livingOwner = owner instanceof LivingEntity living ? living : null;
-		boolean hurt = target.hurt(this.damageSources().mobProjectile(this, livingOwner), DAMAGE);
-		if (hurt && !target.isDeadOrDying() && livingOwner != null) {
-			AmethystPoisonStrike.tryApplyPoison(target, livingOwner);
-		}
+		target.hurt(this.damageSources().mobProjectile(this, livingOwner), DAMAGE);
 	}
 
 	@Override
